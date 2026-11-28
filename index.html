@@ -1,0 +1,3788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copper Kettle Café — Scan, Order, Sip</title>
+
+  <!-- Google Fonts: Outfit (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (for responsive utility helpers & modals) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- qrcode-generator for Crisp, Phone-Scannable Level-H SVG QR Codes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       COPPER KETTLE CAFÉ — EXACT DESIGN TOKENS & TACTILE NEO-BRUTALIST 3D SYSTEM
+       ========================================================================= */
+    :root {
+      --bg: #f3e9dc;
+      --surface: #fffaf2;
+      --text: #2a1a12;
+      --fg: #4a3528;
+      --accent: #b5532a;
+      --muted: #6b5a4d;
+      --link: #8f3d1a;
+      --link-hover: #5e2710;
+      --primary: #2a1a12;
+      --border: #d8c5ae;
+      --surface-strong: #2a1a12;
+      --text-on-surface-strong: #f6e9d8;
+      --link-on-strong: #f2c9a0;
+      --link-hover-on-strong: #ffffff;
+      --text-on-accent: #fffaf2;
+      --text-display-accent: #b5532a;
+      --chart-1: #b5532a;
+      --chart-2: #6f8f5b;
+
+      --font-display: 'Outfit', brandon-grotesque, 'Futura', 'Trebuchet MS', sans-serif;
+      --font-body: 'Plus Jakarta Sans', proxima-nova, 'Avenir Next', 'Segoe UI', sans-serif;
+      --nav-height: 68px;
+      --duration-fast: 150ms;
+      --duration-base: 250ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    h1 { font-size: clamp(2.1rem, 6.2vw, 3.65rem); font-weight: 800; }
+    h2 { font-size: clamp(1.65rem, 4.2vw, 2.55rem); font-weight: 800; }
+    h3 { font-size: 1.25rem; font-weight: 800; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .container-ck {
+      width: 100%;
+      max-width: 1360px;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4.5vw, 3.5rem);
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 3px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* Tactile 3D Neo-Brutalist Buttons */
+    .btn-primary,
+    .btn-ghost,
+    .btn-accent,
+    .btn-sm-ck {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--primary);
+      border-radius: 0.75rem;
+      transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .btn-primary {
+      min-height: 2.85rem;
+      padding: 0.7rem 1.4rem;
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+      box-shadow: 0 5px 0 var(--accent);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent);
+    }
+
+    .btn-accent {
+      min-height: 2.85rem;
+      padding: 0.7rem 1.4rem;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      box-shadow: 0 5px 0 var(--primary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--link);
+    }
+    .btn-accent:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--primary);
+    }
+
+    .btn-ghost {
+      min-height: 2.85rem;
+      padding: 0.7rem 1.35rem;
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: #f7ecdc;
+    }
+    .btn-ghost:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .btn-sm-ck {
+      min-height: 2.25rem;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.8125rem;
+      border-radius: 0.6rem;
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .btn-sm-ck:hover:not(:disabled) {
+      background-color: var(--bg);
+    }
+    .btn-sm-ck:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .btn-sm-ck.is-active {
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+      box-shadow: 0 3px 0 var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       FIXED TOP NAVBAR (.site-nav)
+       ========================================================================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: var(--nav-height);
+      background-color: rgba(255, 250, 242, 0.96);
+      border-bottom: 2px solid var(--border);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-inline: clamp(1rem, 4.5vw, 3.5rem);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* =========================================================================
+       HERO SECTION (#top) & INTERACTIVE TABLE QR STAND
+       ========================================================================= */
+    #top {
+      padding-top: calc(var(--nav-height) + 2rem);
+      padding-bottom: clamp(3rem, 6vw, 4.5rem);
+      background-color: var(--bg);
+    }
+
+    .hero-copy h1 em {
+      font-style: normal;
+      color: var(--text-display-accent);
+    }
+
+    .hero-photo {
+      margin-top: 1.75rem;
+      border: 3px solid var(--primary);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 8px 10px 0 var(--border);
+      background-color: var(--surface);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qr-stage {
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .qr-card {
+      position: relative;
+      width: 100%;
+      max-width: 24rem;
+      background-color: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.35rem 1.35rem;
+      box-shadow: 10px 12px 0 var(--accent), 18px 20px 0 rgba(42, 26, 18, 0.16);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Strictly Flat by Default for 100% Phone Google Lens Reliability */
+    .qr-card.is-flat {
+      transform: none !important;
+      transform-style: flat !important;
+    }
+
+    .qr-card.is-tilted {
+      transform: rotateY(-14deg) rotateX(6deg);
+      transform-style: preserve-3d;
+    }
+
+    .qr-card .table-tag {
+      position: absolute;
+      top: -1.15rem;
+      left: 1.35rem;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.95rem;
+      border-radius: 0.55rem;
+      border: 2px solid var(--primary);
+      box-shadow: 0 3px 0 var(--primary);
+    }
+
+    /* Pure White High-Contrast Quiet Zone >= 24px */
+    #qr-code-frame {
+      background-color: #ffffff !important;
+      padding: 24px !important;
+      border-radius: 1rem;
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qr-code-target svg {
+      display: block;
+      width: 204px;
+      height: 204px;
+      shape-rendering: crispEdges;
+    }
+
+    /* =========================================================================
+       CUSTOMER MENU SECTION (#order) & PHONE SHELL
+       ========================================================================= */
+    #order {
+      background-color: var(--surface);
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+      border-block: 2px solid var(--border);
+    }
+
+    .phone-shell {
+      max-width: 34rem;
+      margin-inline: auto;
+      background-color: var(--bg);
+      border: 3px solid var(--primary);
+      border-radius: 2rem;
+      padding: 1.15rem;
+      box-shadow: 10px 12px 0 var(--accent);
+    }
+
+    .menu-item-card {
+      display: grid;
+      grid-template-columns: 5.25rem 1fr;
+      gap: 0.95rem;
+      background-color: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 1rem;
+      padding: 0.8rem;
+      box-shadow: 0 5px 0 var(--border);
+      transition: transform var(--duration-fast) ease;
+    }
+
+    .menu-item-card.is-out {
+      background-color: rgba(107, 90, 77, 0.1);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .menu-item-card.is-out .item-img {
+      filter: grayscale(1);
+      opacity: 0.5;
+    }
+
+    .menu-item-card.is-out h3,
+    .menu-item-card.is-out .price {
+      color: var(--muted);
+    }
+
+    .item-img-wrap {
+      width: 5.25rem;
+      height: 5.25rem;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 2px solid var(--primary);
+      background-color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .item-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--primary);
+      border-radius: 0.6rem;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .qty-stepper button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .qty-stepper button:hover:not(:disabled) {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .qty-stepper output {
+      min-width: 2rem;
+      text-align: center;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stock-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.4rem;
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+    }
+
+    .cart-bar {
+      position: sticky;
+      bottom: 0.75rem;
+      margin-top: 1.25rem;
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+      border-radius: 1rem;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(42, 26, 18, 0.35);
+    }
+
+    /* =========================================================================
+       PAYMENT & TOKEN SECTION (#pay)
+       ========================================================================= */
+    #pay {
+      background-color: var(--bg);
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+    }
+
+    .pay-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 4.75rem;
+      padding: 0.7rem;
+      border: 2px solid var(--primary);
+      border-radius: 0.9rem;
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--border);
+      transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    }
+    .pay-tab-btn:hover {
+      background-color: #f6e7d6;
+    }
+    .pay-tab-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .pay-tab-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+      box-shadow: 0 5px 0 var(--accent);
+    }
+
+    .pay-panel {
+      background-color: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 8px 10px 0 var(--accent);
+    }
+
+    /* Perforated Dark Espresso Token Ticket */
+    .token-ticket {
+      margin-top: 1.5rem;
+      background-color: var(--surface-strong);
+      color: var(--text-on-surface-strong);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      border: 3px solid var(--primary);
+      transform: rotate(-1.5deg);
+      box-shadow: 8px 10px 0 var(--border);
+      transition: transform var(--duration-base) ease;
+    }
+    .token-ticket:hover {
+      transform: rotate(0deg);
+    }
+    .token-ticket::before,
+    .token-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background-color: var(--bg);
+      transform: translateY(-50%);
+    }
+    .token-ticket::before { left: -0.9rem; }
+    .token-ticket::after { right: -0.9rem; }
+
+    .token-code {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 8vw, 3.6rem);
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: var(--text-on-surface-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #upi-qr-target svg {
+      width: 108px;
+      height: 108px;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    /* =========================================================================
+       HOW IT WORKS SECTION (#how — DARK ESPRESSO)
+       ========================================================================= */
+    #how {
+      background-color: var(--surface-strong);
+      color: var(--text-on-surface-strong);
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+    }
+    #how h2 { color: var(--text-on-surface-strong); }
+    #how .label { color: var(--link-on-strong); }
+
+    .steps-grid {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 1.35rem;
+      padding: 0;
+      margin: 0;
+    }
+    .steps-grid li {
+      counter-increment: step;
+      position: relative;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--bg);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.5rem 1.5rem 4.85rem;
+      box-shadow: 8px 10px 0 var(--accent);
+      transition: transform var(--duration-base) ease;
+    }
+    .steps-grid li:hover {
+      transform: translateY(-4px);
+    }
+    .steps-grid li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1.1rem;
+      top: 1.3rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.8rem;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--primary);
+    }
+
+    @media (min-width: 52rem) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid li:nth-child(2),
+      .steps-grid li:nth-child(4) {
+        margin-top: 2rem;
+      }
+    }
+
+    /* =========================================================================
+       OWNER DESK SECTION (#kitchen)
+       ========================================================================= */
+    #kitchen {
+      background-color: var(--bg);
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+    }
+
+    .k-stat {
+      background-color: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 5px 0 var(--border);
+    }
+    .k-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .k-stat span {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: 1.25rem;
+      box-shadow: 8px 10px 0 var(--accent);
+    }
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 52rem;
+    }
+    .orders-table caption {
+      text-align: left;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-bottom: 2px solid var(--primary);
+    }
+    .orders-table th,
+    .orders-table td {
+      text-align: left;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    .orders-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background-color: var(--bg);
+      font-weight: 800;
+    }
+    .orders-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .orders-table td.tok {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+      border: 2px solid var(--primary);
+      white-space: nowrap;
+    }
+    .pill-new { background-color: var(--accent); color: var(--text-on-accent); }
+    .pill-prep { background-color: #f6d8a8; color: var(--text); }
+    .pill-ready { background-color: #6f8f5b; color: var(--text-on-accent); }
+    .pill-served { background-color: var(--primary); color: var(--text-on-accent); }
+
+    /* =========================================================================
+       STOCK CONTROL SECTION (#stock)
+       ========================================================================= */
+    #stock {
+      background-color: var(--surface);
+      border-top: 2px solid var(--border);
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+    }
+
+    .stock-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--bg);
+      border: 2px solid var(--primary);
+      border-radius: 0.9rem;
+      padding: 0.85rem 1.05rem;
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .stock-row.out {
+      border-style: dashed;
+      box-shadow: none;
+      background-color: rgba(107, 90, 77, 0.1);
+    }
+    .stock-row.out .stock-item-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .badge-out {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--primary);
+      color: var(--text-on-accent);
+      padding: 0.28rem 0.6rem;
+      border-radius: 0.4rem;
+    }
+    .badge-low {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      padding: 0.28rem 0.6rem;
+      border-radius: 0.4rem;
+    }
+    .badge-ok {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #466335;
+      background-color: rgba(111, 143, 91, 0.18);
+      border: 1.5px solid #6f8f5b;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.4rem;
+    }
+
+    .stock-photo {
+      border: 3px solid var(--primary);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 8px 10px 0 var(--border);
+      background-color: var(--bg);
+    }
+    .stock-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================================================
+       FOOTER (.site-footer)
+       ========================================================================= */
+    .site-footer {
+      background-color: var(--surface-strong);
+      color: var(--text-on-surface-strong);
+      padding-block: 3.25rem;
+    }
+    .site-footer h2 { color: var(--text-on-surface-strong); font-size: 1.6rem; }
+    .site-footer a { color: var(--link-on-strong); text-decoration: none; font-weight: 600; }
+    .site-footer a:hover { color: var(--link-hover-on-strong); text-decoration: underline; }
+
+    /* Modal Backdrop & Tactile Neo-Brutalist Card */
+    .ck-modal-card {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--primary);
+      border-radius: 1.5rem;
+      box-shadow: 10px 12px 0 var(--accent);
+    }
+
+    .ck-input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.65rem;
+      border: 2px solid var(--primary);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .ck-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    /* Live Dot Pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.22); }
+    }
+    .live-dot { animation: softPulse 1.8s ease-in-out infinite; }
+
+    /* =========================================================================
+       POST-ORDER & ORDER-COMPLETION CELEBRATION EFFECTS
+       ========================================================================= */
+    /* 1. Celebration Modal 3D Springy Flip-In & Micro-Shake Impact */
+    @keyframes ckCardFlipIn {
+      0% { opacity: 0; transform: perspective(1200px) rotateX(22deg) rotateY(-12deg) scale(0.84) translateY(28px); }
+      60% { opacity: 1; transform: perspective(1200px) rotateX(-3deg) rotateY(2deg) scale(1.02) translateY(-4px); }
+      100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0); }
+    }
+    @keyframes ckMicroShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 2px) rotate(-0.4deg); }
+      45% { transform: translate(3px, -2px) rotate(0.4deg); }
+      70% { transform: translate(-2px, 1px); }
+    }
+    .ck-celebration-card {
+      animation: ckCardFlipIn 0.62s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+      transform-origin: center center;
+    }
+    .ck-celebration-card.is-impact {
+      animation: ckMicroShake 0.28s ease-out both;
+    }
+
+    /* 2. Animated SVG Copper Checkmark Ring */
+    @keyframes ckDrawCircle {
+      from { stroke-dashoffset: 166; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ckDrawCheck {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    .ck-check-circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      animation: ckDrawCircle 0.65s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards;
+    }
+    .ck-check-mark {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: ckDrawCheck 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.62s forwards;
+    }
+
+    /* 3. Steaming Espresso Cup Curling Steam Lines */
+    @keyframes ckSteamRise {
+      0% { opacity: 0; transform: translateY(5px) scaleY(0.85); }
+      35% { opacity: 0.9; }
+      80% { opacity: 0.5; transform: translateY(-6px) scaleY(1.08); }
+      100% { opacity: 0; transform: translateY(-10px) scaleY(1.12); }
+    }
+    .ck-steam-path {
+      transform-origin: center bottom;
+      animation: ckSteamRise 2.1s ease-in-out infinite;
+    }
+    .ck-steam-path.delay-1 { animation-delay: 0.45s; }
+    .ck-steam-path.delay-2 { animation-delay: 0.9s; }
+
+    /* 4. Tactile Ink Stamp Slam ("CONFIRMED" / "READY" / "SERVED ✓") */
+    @keyframes ckStampSlam {
+      0% { opacity: 0; transform: scale(2.45) rotate(-18deg); filter: blur(2px); }
+      65% { opacity: 1; transform: scale(0.92) rotate(-7deg); filter: blur(0); }
+      82% { transform: scale(1.04) rotate(-9deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+    }
+    .ck-ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.78rem;
+      border: 3px solid var(--accent);
+      border-radius: 0.55rem;
+      color: var(--accent);
+      background-color: rgba(255, 250, 242, 0.92);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 1.5px rgba(181, 83, 42, 0.25);
+      opacity: 0;
+    }
+    .ck-ink-stamp.is-stamped {
+      animation: ckStampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+    }
+    .ck-ink-stamp.stamp-sage {
+      border-color: #6f8f5b;
+      color: #466335;
+      background-color: rgba(255, 250, 242, 0.96);
+    }
+
+    /* 5. Diagonal Copper-Gold Metallic Shimmer Sweep on Perforated Token Ticket */
+    .ck-shimmer-ticket {
+      position: relative;
+      overflow: hidden;
+    }
+    .ck-shimmer-ticket::after {
+      content: "";
+      position: absolute;
+      inset: -40% -60%;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(242, 201, 160, 0.08) 44%,
+        rgba(242, 201, 160, 0.36) 50%,
+        rgba(229, 169, 92, 0.12) 56%,
+        transparent 65%
+      );
+      transform: translateX(-110%);
+      pointer-events: none;
+    }
+    .ck-shimmer-ticket.run-shimmer::after {
+      animation: ckMetallicSweep 1.65s ease-in-out 0.35s 2;
+    }
+    @keyframes ckMetallicSweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(110%); }
+    }
+
+    /* 6. Live Token Ticket Ready / Served Glowing Halo & Rising Sparkle Particles */
+    @keyframes ckHaloCopper {
+      0%, 100% { box-shadow: 8px 10px 0 var(--border), 0 0 0 0 rgba(181, 83, 42, 0.55); }
+      50% { box-shadow: 8px 10px 0 var(--border), 0 0 28px 8px rgba(181, 83, 42, 0.42); }
+    }
+    @keyframes ckHaloSage {
+      0%, 100% { box-shadow: 8px 10px 0 var(--border), 0 0 0 0 rgba(111, 143, 91, 0.55); }
+      50% { box-shadow: 8px 10px 0 var(--border), 0 0 28px 8px rgba(111, 143, 91, 0.45); }
+    }
+    .token-ticket.is-ready-glow {
+      animation: ckHaloCopper 2s ease-in-out infinite;
+    }
+    .token-ticket.is-served-glow {
+      animation: ckHaloSage 2.2s ease-in-out infinite;
+    }
+
+    @keyframes ckFloatParticle {
+      0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+      25% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-44px) scale(1.15); }
+    }
+    .ck-ticket-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 0.9rem;
+      animation: ckFloatParticle 2.2s ease-out infinite;
+    }
+
+    /* 7. Owner Desk Row Highlight Sweep & Status Pill Bounce */
+    @keyframes ckRowSageSweep {
+      0% { background-color: rgba(111, 143, 91, 0.36); }
+      100% { background-color: transparent; }
+    }
+    .ck-row-sweep {
+      animation: ckRowSageSweep 1.35s ease-out both;
+    }
+    @keyframes ckPillBounce {
+      0% { transform: scale(0.8); }
+      50% { transform: scale(1.22); }
+      75% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    .ck-pill-bounce {
+      animation: ckPillBounce 0.46s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .ck-celebration-card,
+      .ck-celebration-card.is-impact,
+      .ck-check-circle,
+      .ck-check-mark,
+      .ck-steam-path,
+      .ck-ink-stamp,
+      .ck-shimmer-ticket::after,
+      .token-ticket.is-ready-glow,
+      .token-ticket.is-served-glow,
+      .ck-ticket-particle,
+      .ck-row-sweep,
+      .ck-pill-bounce {
+        animation: none !important;
+        transition: none !important;
+      }
+      .ck-check-circle,
+      .ck-check-mark { stroke-dashoffset: 0 !important; }
+      .ck-ink-stamp.is-stamped { opacity: 1 !important; transform: rotate(-8deg) !important; }
+    }
+
+    /* Print Styles: Clean Table QR Stand Printout */
+    @media print {
+      body { background: #ffffff !important; color: #2a1a12 !important; }
+      .site-nav, #order, #pay, #how, #kitchen, #stock, .site-footer, .no-print, #toast-container, #confetti-canvas, #celebration-modal {
+        display: none !important;
+      }
+      #top { padding: 0 !important; background: #ffffff !important; }
+      .hero-copy { display: none !important; }
+      .qr-card {
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 1rem auto !important;
+        border: 3px solid #2a1a12 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"></div>
+
+  <!-- =========================================================================
+       FIXED TOP NAVBAR (.site-nav)
+       ========================================================================= -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8z"></path>
+        <path d="M16 10h2a2 2 0 0 1 0 4h-2"></path>
+        <path d="M8 3v2M12 3v2"></path>
+      </svg>
+      <span>Copper Kettle</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links hidden lg:flex">
+      <li><a href="#order">Table menu</a></li>
+      <li><a href="#pay">Pay &amp; Token</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#kitchen">Owner desk</a></li>
+      <li><a href="#stock">Stock</a></li>
+    </ul>
+
+    <!-- Right Controls: Table Badge + Sound Toggle + Owner Login/Lock + Mobile Hamburger -->
+    <div class="flex items-center gap-2.5">
+      <a href="#order" id="nav-table-badge"
+        class="tnum px-3 py-1.5 rounded-lg border-2 border-[#2a1a12] bg-[#f3e9dc] text-[#2a1a12] text-xs font-extrabold whitespace-nowrap">
+        Table 7
+      </a>
+
+      <button id="nav-sound-btn" type="button" onclick="toggleOrderChime()"
+        class="btn-sm-ck text-xs px-2.5 whitespace-nowrap"
+        aria-label="Toggle cafe sound effects"
+        title="Mute / Unmute Cafe Sound Effects">
+        <span id="nav-sound-icon">🔔</span>
+      </button>
+
+      <button id="nav-owner-auth-btn" onclick="handleNavOwnerBtn()"
+        class="btn-sm-ck text-xs whitespace-nowrap"
+        title="Owner Portal Access">
+        <span id="nav-owner-icon">🔓</span>
+        <span id="nav-owner-text" class="hidden sm:inline">Owner Unlocked</span>
+      </button>
+
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border-2 border-[#2a1a12] bg-[#fffaf2] text-[#2a1a12]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-drawer" class="hidden fixed top-[74px] inset-x-4 z-50 ck-modal-card p-4 space-y-1 lg:hidden">
+    <a href="#order" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg font-bold hover:bg-[#f3e9dc] border-b border-[#d8c5ae]">🍽️ Table Menu</a>
+    <a href="#pay" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg font-bold hover:bg-[#f3e9dc] border-b border-[#d8c5ae]">🎟️ Pay &amp; Token</a>
+    <a href="#how" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg font-bold hover:bg-[#f3e9dc] border-b border-[#d8c5ae]">☕ How It Works</a>
+    <a href="#kitchen" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg font-bold hover:bg-[#f3e9dc] border-b border-[#d8c5ae]">📊 Owner Desk</a>
+    <a href="#stock" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg font-bold hover:bg-[#f3e9dc]">📦 Stock Control</a>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 1: HERO & INTERACTIVE TABLE QR STAND (#top)
+       ========================================================================= -->
+  <section id="top">
+    <div class="container-ck">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Copy, CTAs & Framed Cafe Photo -->
+        <div class="hero-copy lg:col-span-7">
+          <span class="label mb-3" id="hero-table-eyebrow">Table 7 · Open until 9 pm</span>
+          <h1 class="mb-4">Scan the cup. <em>Order from your seat.</em></h1>
+          <p class="text-base sm:text-lg text-[#4a3528] max-w-xl mb-6">
+            Every table at Copper Kettle carries one QR code. Point your phone at it, pick what you want, choose cash, card or UPI, and walk away with a token number the kitchen calls out when it is ready.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#order" class="btn-primary" id="hero-open-menu-btn">
+              Open the Table 7 menu
+            </a>
+            <a href="#kitchen" class="btn-ghost" onclick="handleOwnerDeskLinkClick(event)">
+              Owner desk
+            </a>
+          </div>
+
+          <div class="hero-photo">
+            <img
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+              alt="Warm café interior with wooden tables, copper pendant lamps and a cappuccino"
+              onerror="this.src='https://placehold.co/960x540/f3e9dc/2a1a12?text=Copper+Kettle+Caf%C3%A9';"
+            />
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Phone-Scannable Table QR Stand -->
+        <div class="lg:col-span-5 qr-stage">
+          <!-- Smart URL Detector Warning (Hidden on public HTTPS domains) -->
+          <div id="qr-sandbox-warning" class="hidden no-print w-full max-w-[24rem] mb-5 p-3.5 rounded-xl border-2 border-[#b5532a] bg-[#fffaf2] text-xs space-y-2 shadow-[4px_5px_0_#d8c5ae]">
+            <p class="font-extrabold text-[#b5532a]">⚠️ Preview / Local URL Detected</p>
+            <p class="text-[#4a3528] leading-snug">
+              Phones cannot reach <code id="detected-origin-label" class="font-mono bg-[#f3e9dc] px-1 rounded"></code>. Enter your hosted or LAN URL below to regenerate a phone-scannable QR:
+            </p>
+            <input id="qr-custom-base-url" type="url" oninput="handleCustomBaseUrlChange(this.value)"
+              placeholder="https://copper-kettle.netlify.app"
+              class="ck-input text-xs py-1.5" />
+          </div>
+
+          <!-- The Physical-Style Table QR Stand Card (FLAT by default) -->
+          <div id="qr-stand-card" class="qr-card is-flat">
+            <span class="table-tag tnum" id="qr-card-table-tag">TABLE 7</span>
+
+            <!-- Pure White High-Contrast Level-H SVG QR Code -->
+            <div class="flex justify-center my-2">
+              <div id="qr-code-frame">
+                <div id="qr-code-target" aria-label="Scannable Table QR Code"></div>
+              </div>
+            </div>
+
+            <p class="text-center font-extrabold text-lg mt-3 mb-0.5" style="font-family: var(--font-display);">
+              Scan to order
+            </p>
+            <p class="text-center text-xs text-[#6b5a4d] font-semibold mb-3">
+              No app. No queue. Just your camera.
+            </p>
+
+            <!-- Encoded URL Readout + Copy -->
+            <div class="no-print bg-[#f3e9dc] border-2 border-[#d8c5ae] rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold uppercase tracking-wider text-[#6b5a4d]">Encoded Link</span>
+                <span id="qr-routable-pill" class="px-2 py-0.5 rounded font-extrabold text-[10px]"></span>
+              </div>
+              <p id="qr-url-preview" class="font-mono text-[11px] text-[#8f3d1a] break-all leading-tight"></p>
+              <button type="button" onclick="copyTableLink()" class="w-full btn-sm-ck text-xs py-1.5">
+                📋 Copy Table Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Table 1-12 Selector & QR Actions (no-print) -->
+          <div class="no-print w-full max-w-[24rem] mt-6 space-y-3.5">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="label">Select Table (1–12)</span>
+                <button type="button" id="qr-tilt-toggle-btn" onclick="toggleQRTiltPreview()"
+                  class="text-xs font-extrabold px-2.5 py-1 rounded-lg border-2 border-[#2a1a12] bg-[#fffaf2] text-[#6b5a4d]">
+                  3D Tilt Preview: OFF
+                </button>
+              </div>
+              <div id="qr-table-grid" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="simulateQRScan()" class="btn-primary text-xs sm:text-sm py-2.5 px-3">
+                📷 Simulate QR Scan
+              </button>
+              <button type="button" onclick="window.print()" class="btn-ghost text-xs sm:text-sm py-2.5 px-3">
+                🖨️ Print QR Stand
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: CUSTOMER MENU (#order — --surface IVORY)
+       ========================================================================= -->
+  <section id="order">
+    <div class="container-ck">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="label mb-1">What customers see after scanning</span>
+          <h2 id="menu-section-heading">Table 7, tonight's menu</h2>
+        </div>
+        <p class="text-sm sm:text-base text-[#4a3528] max-w-md m-0">
+          Tap plus or minus to set a quantity. Anything the kitchen has run out of is marked and cannot be added.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="customer-category-bar" class="flex flex-wrap items-center justify-center gap-2 mb-7"></div>
+
+      <!-- Centered Tactile Phone Shell -->
+      <div class="phone-shell">
+        <div class="flex items-center justify-between gap-2 px-1.5 pb-3.5 border-b-2 border-[#d8c5ae] mb-3.5">
+          <div class="flex items-center gap-2">
+            <strong id="phone-bar-title" class="text-sm sm:text-base font-extrabold">Copper Kettle · Table 7</strong>
+            <select id="customer-table-switcher" onchange="changeCustomerTable(this.value)"
+              class="text-xs font-extrabold px-2 py-1 rounded-md border-2 border-[#2a1a12] bg-[#fffaf2] text-[#2a1a12]">
+              <option value="1">T1</option><option value="2">T2</option><option value="3">T3</option>
+              <option value="4">T4</option><option value="5">T5</option><option value="6">T6</option>
+              <option value="7" selected>T7</option><option value="8">T8</option><option value="9">T9</option>
+              <option value="10">T10</option><option value="11">T11</option><option value="12">T12</option>
+            </select>
+          </div>
+          <span id="menu-updated-label" class="text-xs font-semibold text-[#6b5a4d] tnum">Live Menu</span>
+        </div>
+
+        <!-- Live Menu Items List -->
+        <ul id="customer-menu-list" class="space-y-3.5 list-none p-0 m-0"></ul>
+
+        <!-- Sticky Dark Espresso Cart Bar -->
+        <div class="cart-bar" id="phone-cart-bar">
+          <div>
+            <strong id="cart-bar-summary" class="tnum text-base sm:text-lg block leading-tight">0 items · ₹0</strong>
+            <span id="cart-bar-sub" class="text-xs text-[#f2c9a0] font-semibold">Add items above to start your order</span>
+          </div>
+          <a href="#pay" id="cart-bar-cta"
+            class="px-4 py-2.5 rounded-xl bg-[#b5532a] hover:bg-[#f2c9a0] text-[#fffaf2] hover:text-[#2a1a12] font-extrabold text-sm border-2 border-[#fffaf2]/20 transition-colors whitespace-nowrap">
+            Choose payment →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: PAYMENT & LIVE TOKEN TICKET (#pay — --bg PARCHMENT)
+       ========================================================================= -->
+  <section id="pay">
+    <div class="container-ck">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column (5 cols): Step Three Intro + Live Perforated Token Ticket -->
+        <div class="lg:col-span-5">
+          <span class="label mb-1">Step three</span>
+          <h2 class="mb-3">Pay your way, get your number</h2>
+          <p class="text-[#4a3528] text-sm sm:text-base mb-5">
+            Cash at the counter, card on the terminal, or UPI from your own phone. Once the order is confirmed, your token appears below and updates live as the kitchen prepares your tray.
+          </p>
+
+          <!-- Recent Tokens Switcher (Shown when customer has >= 1 token) -->
+          <div id="my-tokens-bar" class="hidden mb-4">
+            <span class="label text-[11px] mb-1.5 block">Your Recent Tokens</span>
+            <div id="my-tokens-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Perforated Dark Espresso Token Ticket -->
+          <div class="relative mt-6" id="live-token-ticket-wrap">
+            <!-- Rising Warm Steam & Sparkle Particles (Activated on Ready / Served) -->
+            <div id="ticket-ambient-particles" class="hidden absolute -inset-3 pointer-events-none z-0 overflow-visible" aria-hidden="true"></div>
+
+            <!-- Live Ready / Served Celebration Banner -->
+            <div id="ticket-celebration-banner" class="hidden relative z-20 mb-2.5 px-3.5 py-2 rounded-xl border-2 border-[#2a1a12] bg-[#fffaf2] text-xs font-extrabold flex items-center justify-between gap-2 shadow-[4px_4px_0_#b5532a]">
+              <span id="ticket-celebration-text">☕ Order Ready for Pickup!</span>
+              <span class="ck-ink-stamp is-stamped text-[10px] py-0.5 px-2" id="ticket-celebration-stamp">READY</span>
+            </div>
+
+            <div class="token-ticket ck-shimmer-ticket relative z-10 !mt-0" id="live-token-ticket">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="label" id="ticket-table-label" style="color: var(--link-on-strong);">Your token · Table 7</span>
+                <span id="ticket-status-badge" class="pill pill-new text-xs">New</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 my-1">
+                <p class="token-code m-0" id="ticket-token-code">CK-482</p>
+                <button type="button" onclick="copyActiveTokenCode()"
+                  class="px-2.5 py-1.5 rounded-lg bg-[#fffaf2]/10 hover:bg-[#fffaf2]/20 text-[#f2c9a0] text-xs font-extrabold border border-[#f2c9a0]/30">
+                  📋 Copy
+                </button>
+              </div>
+
+              <p id="ticket-meta-line" class="text-xs text-[#f2c9a0] font-semibold mb-3">
+                UPI · ₹440 · Show this at the pickup shelf.
+              </p>
+
+              <!-- Customer Note Display on Ticket -->
+              <p id="ticket-note-line" class="hidden text-xs italic text-[#f6e9d8] bg-black/25 rounded-lg px-2.5 py-1.5 mb-3 border border-[#f2c9a0]/25"></p>
+
+              <!-- Live 4-Step Preparation Tracker (New -> Preparing -> Ready -> Served) -->
+              <div class="pt-3 border-t border-dashed border-[#f2c9a0]/35">
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#f2c9a0] mb-2">
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#6f8f5b] live-dot"></span>
+                    Live Kitchen Status
+                  </span>
+                  <span id="ticket-time-label" class="tnum">Live</span>
+                </div>
+                <div id="ticket-status-steps" class="grid grid-cols-4 gap-1.5 text-center"></div>
+              </div>
+
+              <!-- Compact Ticket Items Summary -->
+              <div id="ticket-items-summary" class="mt-3 pt-2.5 border-t border-dashed border-[#f2c9a0]/30 text-xs text-[#f6e9d8]/90 space-y-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (7 cols): Interactive Payment Tabs + Order Checkout Panel -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- 3-Way Tactile Payment Tabs -->
+          <div class="grid grid-cols-3 gap-3" role="group" aria-label="Payment method">
+            <button type="button" id="pay-tab-Cash" onclick="selectPaymentMethod('Cash')" class="pay-tab-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span class="text-sm">Cash</span>
+            </button>
+
+            <button type="button" id="pay-tab-Card" onclick="selectPaymentMethod('Card')" class="pay-tab-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <path d="M2 10h20"></path>
+              </svg>
+              <span class="text-sm">Card</span>
+            </button>
+
+            <button type="button" id="pay-tab-UPI" onclick="selectPaymentMethod('UPI')" class="pay-tab-btn is-selected">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                <path d="M11 18h2"></path>
+              </svg>
+              <span class="text-sm">UPI</span>
+            </button>
+          </div>
+
+          <!-- Active Payment Panel + Itemized Cart & Confirm Button -->
+          <div class="pay-panel space-y-5">
+            <!-- Dynamic Method Instructions -->
+            <div id="payment-method-panel"></div>
+
+            <!-- Live Itemized Order Summary -->
+            <div class="pt-4 border-t-2 border-dashed border-[#d8c5ae] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="label">Your Order Summary</span>
+                <button type="button" id="clear-tray-btn" onclick="clearCart()" class="hidden text-xs font-extrabold text-[#b5532a] hover:underline">
+                  Clear tray
+                </button>
+              </div>
+              <div id="checkout-items-list" class="space-y-1.5 text-sm"></div>
+
+              <div id="checkout-totals-wrap" class="hidden pt-2.5 border-t border-[#d8c5ae] space-y-1 text-sm">
+                <div class="flex justify-between text-[#6b5a4d] font-semibold">
+                  <span>Subtotal</span>
+                  <span id="checkout-subtotal" class="tnum">₹0</span>
+                </div>
+                <div class="flex justify-between text-[#6b5a4d] font-semibold">
+                  <span>GST (5%)</span>
+                  <span id="checkout-gst" class="tnum">₹0</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-[#2a1a12] pt-1.5">
+                  <span id="checkout-pay-label">To pay by UPI</span>
+                  <span id="checkout-grand-total" class="tnum">₹0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Order Note -->
+            <div>
+              <label for="customer-order-note" class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1.5">
+                Order Note (Optional)
+              </label>
+              <input id="customer-order-note" type="text" maxlength="140"
+                placeholder="e.g., Less sugar, extra mint chutney, piping hot..."
+                class="ck-input text-sm" />
+            </div>
+
+            <!-- Confirm & Generate Token CTA -->
+            <button id="confirm-order-btn" type="button" onclick="placeCustomerOrder()" disabled
+              class="w-full btn-primary text-base py-3.5">
+              🎟️ Confirm Order &amp; Generate Token
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: HOW IT WORKS (#how — DARK ESPRESSO)
+       ========================================================================= -->
+  <section id="how">
+    <div class="container-ck">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-10">
+        <div>
+          <span class="label mb-1">From table to token</span>
+          <h2>Four taps between thirst and a cup in your hand</h2>
+        </div>
+        <p class="text-[#f2c9a0] text-sm sm:text-base max-w-lg m-0">
+          Nothing to install and no account to make. The same flow works for a regular on the corner stool and a first-time visitor with a dying battery.
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        <li>
+          <h3 class="mb-1">Scan the table code</h3>
+          <p class="text-sm sm:text-base text-[#4a3528] m-0">Each table has its own QR card, so the kitchen always knows where to bring the order.</p>
+        </li>
+        <li>
+          <h3 class="mb-1">Pick items and quantity</h3>
+          <p class="text-sm sm:text-base text-[#4a3528] m-0">Browse the live menu. Sold-out dishes are greyed and cannot be added to the basket.</p>
+        </li>
+        <li>
+          <h3 class="mb-1">Choose cash, card or UPI</h3>
+          <p class="text-sm sm:text-base text-[#4a3528] m-0">Pay at the counter, on the terminal at your table, or straight from your UPI app.</p>
+        </li>
+        <li>
+          <h3 class="mb-1">Keep your token</h3>
+          <p class="text-sm sm:text-base text-[#4a3528] m-0">A unique code like CK-483 appears on screen and lands on the owner's order list at once.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: OWNER DESK (#kitchen — --bg PARCHMENT)
+       ========================================================================= -->
+  <section id="kitchen">
+    <div class="container-ck space-y-6">
+      <!-- Locked Customer Mode Gate -->
+      <div id="owner-locked-gate" class="hidden ck-modal-card p-8 text-center max-w-xl mx-auto space-y-4">
+        <div class="text-4xl">🔐</div>
+        <h2 class="text-2xl">Owner Desk is Locked</h2>
+        <p class="text-sm text-[#4a3528]">
+          You are currently browsing in Customer Mode (scanned from a Table QR). Sign in as the Café Owner to manage live orders, payments, and kitchen stock.
+        </p>
+        <button type="button" onclick="openOwnerAuthModal()" class="btn-primary">
+          Unlock Owner Desk
+        </button>
+      </div>
+
+      <!-- Unlocked Owner Desk Content -->
+      <div id="owner-desk-content" class="space-y-6">
+        <!-- Compact Firebase Backend Sync Health Bar -->
+        <div class="bg-[#fffaf2] border-2 border-[#2a1a12] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-[0_4px_0_#d8c5ae]">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+            <span id="health-db-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg border-2 border-[#2a1a12] bg-[#f3e9dc] text-[#2a1a12]">
+              <span id="health-db-dot" class="w-2 h-2 rounded-full bg-[#b5532a] live-dot"></span>
+              <span id="health-db-text">Cloud Sync: Connecting...</span>
+            </span>
+            <span id="health-sync-counts" class="tnum text-[#4a3528]">0 menu · 0 orders</span>
+            <span id="owner-session-label" class="text-[#6b5a4d] hidden sm:inline">👤 Demo Owner</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="chime-toggle-btn" onclick="toggleOrderChime()" class="btn-sm-ck text-xs">
+              🔔 Chime: ON
+            </button>
+            <button type="button" onclick="exportDailySalesCSV()" class="btn-sm-ck text-xs">
+              📥 Export Daily Sales CSV
+            </button>
+            <button type="button" onclick="handleOwnerSignOut()" class="btn-sm-ck text-xs text-[#b5532a]">
+              🔒 Lock Desk
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Heading -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="label mb-1" id="owner-date-eyebrow">Owner desk · Live</span>
+            <h2>Every order, every token, one list</h2>
+          </div>
+          <p class="text-sm sm:text-base text-[#4a3528] max-w-md m-0">
+            The moment a customer confirms, their token lands here with the table, items, payment method, and total. Click any status button to update their screen live.
+          </p>
+        </div>
+
+        <!-- 4 KPI Stat Cards (.k-stats) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="k-stat">
+            <strong id="stat-total-orders">0</strong>
+            <span>Orders placed today</span>
+          </div>
+          <div class="k-stat">
+            <strong id="stat-waiting-orders" style="color: var(--accent);">0</strong>
+            <span>Waiting in kitchen</span>
+          </div>
+          <div class="k-stat">
+            <strong id="stat-revenue" style="color: #466335;">₹0</strong>
+            <span>Taken so far</span>
+          </div>
+          <div class="k-stat">
+            <strong id="stat-out-of-stock">0</strong>
+            <span>Out of stock</span>
+          </div>
+        </div>
+
+        <!-- Payment Method Breakdown Strip (Cash / Card / UPI) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="owner-payment-breakdown"></div>
+
+        <!-- Status Filter Pills & Token Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="owner-status-filters" class="flex flex-wrap gap-2"></div>
+          <div class="sm:w-64">
+            <input id="owner-token-search" type="text" oninput="renderOwnerOrders()"
+              placeholder="Search CK-482 or Table 7..."
+              class="ck-input text-sm py-2" />
+          </div>
+        </div>
+
+        <!-- Framed Live Orders Table (.table-wrap) -->
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Live orders table">
+          <table class="orders-table">
+            <caption>Latest orders, newest first</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Table</th>
+                <th scope="col">Items &amp; Notes</th>
+                <th scope="col">Payment</th>
+                <th scope="col">Total</th>
+                <th scope="col">Status &amp; Action</th>
+              </tr>
+            </thead>
+            <tbody id="owner-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: STOCK CONTROL (#stock — --surface IVORY)
+       ========================================================================= -->
+  <section id="stock">
+    <div class="container-ck">
+      <!-- Locked Notice when Customer Mode is Active -->
+      <div id="stock-locked-notice" class="hidden ck-modal-card p-6 text-center max-w-lg mx-auto space-y-3">
+        <p class="font-extrabold text-lg">📦 Stock Control requires Owner Access</p>
+        <p class="text-sm text-[#4a3528]">Sign in to adjust item quantities, mark items sold out, or add new menu dishes.</p>
+        <button type="button" onclick="openOwnerAuthModal()" class="btn-primary text-sm">Unlock Owner Desk</button>
+      </div>
+
+      <div id="stock-owner-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column (7 cols): Interactive Stock List + CRUD -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="label mb-1">Stock status</span>
+              <h2>When the cheesecake runs out, the menu says so</h2>
+            </div>
+            <button type="button" onclick="openAddItemModal()" class="btn-primary text-sm">
+              ＋ Add Menu Item
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#4a3528] m-0">
+            Mark an item as finished and it turns grey on every customer's phone straight away, with an <strong>Out of stock</strong> label and no add button. Adjust remaining counts to show low-stock warnings automatically.
+          </p>
+
+          <!-- Interactive Stock List -->
+          <ul id="owner-stock-list" class="space-y-3 list-none p-0 m-0"></ul>
+
+          <p id="stock-last-check" class="text-xs font-semibold text-[#6b5a4d]"></p>
+        </div>
+
+        <!-- Right Column (5 cols): Framed Bakery Photo + Quick Inventory Summary -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="stock-photo">
+            <img
+              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+              alt="Artisan bakery counter with freshly baked croissants and pastries"
+              onerror="this.src='https://placehold.co/800x600/f3e9dc/2a1a12?text=Bakery+Counter+%E2%80%A2+SOLD+OUT';"
+            />
+          </div>
+
+          <div class="bg-[#f3e9dc] border-2 border-[#2a1a12] rounded-2xl p-5 shadow-[6px_8px_0_#d8c5ae] space-y-3">
+            <span class="label">Live Inventory Snapshot</span>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-[#fffaf2] border-2 border-[#2a1a12] rounded-xl p-3">
+                <strong id="inv-snap-total" class="tnum block text-2xl font-extrabold">0</strong>
+                <span class="text-[11px] font-bold text-[#6b5a4d]">Total Dishes</span>
+              </div>
+              <div class="bg-[#fffaf2] border-2 border-[#2a1a12] rounded-xl p-3">
+                <strong id="inv-snap-low" class="tnum block text-2xl font-extrabold text-[#b5532a]">0</strong>
+                <span class="text-[11px] font-bold text-[#6b5a4d]">Low (≤5)</span>
+              </div>
+              <div class="bg-[#fffaf2] border-2 border-[#2a1a12] rounded-xl p-3">
+                <strong id="inv-snap-out" class="tnum block text-2xl font-extrabold text-[#2a1a12]">0</strong>
+                <span class="text-[11px] font-bold text-[#6b5a4d]">Sold Out</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#4a3528] m-0">
+              Changes made here sync instantaneously to all connected table menus via Firestore.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER (.site-footer — DARK ESPRESSO)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container-ck">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h2 class="mb-2">Copper Kettle Café</h2>
+          <p class="text-sm text-[#f6e9d8]/90 mb-1">14 Lantern Lane, Indiranagar, Bengaluru</p>
+          <p class="text-sm text-[#f6e9d8]/80 m-0">Open daily, 8 am to 9 pm</p>
+        </div>
+
+        <div>
+          <p class="font-extrabold text-sm uppercase tracking-wider text-[#f2c9a0] mb-2">Customers</p>
+          <ul class="list-none p-0 m-0 space-y-2 text-sm">
+            <li><a href="#order">Table menu</a></li>
+            <li><a href="#pay">Payment options &amp; Token</a></li>
+            <li><a href="#how">How ordering works</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-extrabold text-sm uppercase tracking-wider text-[#f2c9a0] mb-2">Owner</p>
+          <ul class="list-none p-0 m-0 space-y-2 text-sm">
+            <li><a href="#kitchen">Order desk</a></li>
+            <li><a href="#stock">Stock status</a></li>
+            <li><a href="mailto:owner@copperkettle.example?subject=Caf%C3%A9%20system%20question">Email the owner</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="mt-8 pt-5 border-t border-[#6b5a4d] text-xs text-[#f2c9a0] m-0">
+        © 2026 Copper Kettle Café. Prices include GST.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: OWNER PORTAL ACCESS (FIREBASE AUTH + ONE-CLICK DEMO ACCESS)
+       ========================================================================= -->
+  <div id="owner-auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="ck-modal-card max-w-md w-full p-6 space-y-5 relative my-auto">
+      <button type="button" onclick="closeOwnerAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg border-2 border-[#2a1a12] bg-[#f3e9dc] font-extrabold">✕</button>
+
+      <div class="text-center space-y-1">
+        <span class="label">Copper Kettle Security</span>
+        <h3 class="text-2xl">Owner Desk Access</h3>
+        <p class="text-xs text-[#4a3528]">Sign in to manage live kitchen orders, stock counts, and Table QR stands.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-[#f3e9dc] p-1 rounded-xl border-2 border-[#2a1a12]">
+        <button type="button" id="auth-tab-signin" onclick="setOwnerAuthMode('signin')" class="py-2 rounded-lg text-xs font-extrabold bg-[#2a1a12] text-[#fffaf2]">
+          Sign In
+        </button>
+        <button type="button" id="auth-tab-signup" onclick="setOwnerAuthMode('signup')" class="py-2 rounded-lg text-xs font-extrabold text-[#4a3528]">
+          Create Account
+        </button>
+      </div>
+
+      <form id="owner-auth-form" onsubmit="handleOwnerEmailAuth(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Owner Email</label>
+          <input id="owner-auth-email" type="email" required placeholder="owner@copperkettle.cafe" class="ck-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Password</label>
+          <input id="owner-auth-password" type="password" required minlength="6" placeholder="••••••••" class="ck-input" />
+        </div>
+        <p id="owner-auth-error" class="hidden text-xs font-bold text-[#b5532a] bg-[#f3e9dc] border-2 border-[#b5532a] rounded-lg px-3 py-2"></p>
+        <button id="owner-auth-submit-btn" type="submit" class="w-full btn-primary text-sm">
+          Sign In to Owner Desk
+        </button>
+      </form>
+
+      <div class="flex items-center gap-3 text-xs font-bold text-[#6b5a4d]">
+        <div class="flex-1 h-0.5 bg-[#d8c5ae]"></div>
+        <span>OR</span>
+        <div class="flex-1 h-0.5 bg-[#d8c5ae]"></div>
+      </div>
+
+      <button type="button" onclick="handleDemoOwnerAccess()" class="w-full btn-accent text-sm">
+        ⚡ One-Click Demo Owner Access
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: ADD / EDIT MENU ITEM (OWNER CRUD)
+       ========================================================================= -->
+  <div id="menu-item-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="ck-modal-card max-w-md w-full p-6 space-y-4 relative my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="label">Copper Kettle Kitchen</span>
+          <h3 id="item-modal-title" class="text-2xl">Add Menu Item</h3>
+        </div>
+        <button type="button" onclick="closeMenuItemModal()" class="w-9 h-9 rounded-lg border-2 border-[#2a1a12] bg-[#f3e9dc] font-extrabold">✕</button>
+      </div>
+
+      <form id="menu-item-form" onsubmit="handleSaveMenuItem(event)" class="space-y-3">
+        <input id="form-item-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Item Name</label>
+          <input id="form-item-name" type="text" required placeholder="e.g., Cardamom Filter Coffee" class="ck-input" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Category</label>
+            <select id="form-item-category" class="ck-input">
+              <option value="Hot Drinks">Hot Drinks</option>
+              <option value="Cold Drinks">Cold Drinks</option>
+              <option value="Sandwiches & Snacks">Sandwiches &amp; Snacks</option>
+              <option value="Bakery">Bakery</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Price (₹)</label>
+            <input id="form-item-price" type="number" min="10" max="5000" required placeholder="120" class="ck-input tnum" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Stock Qty</label>
+            <input id="form-item-stock" type="number" min="0" max="999" required value="25" class="ck-input tnum" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Fallback Emoji</label>
+            <input id="form-item-icon" type="text" maxlength="4" value="☕" required class="ck-input text-center text-lg" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Photo URL (Optional)</label>
+          <input id="form-item-image" type="url" placeholder="https://images.unsplash.com/..." class="ck-input text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#6b5a4d] mb-1">Short Description</label>
+          <textarea id="form-item-desc" rows="2" required placeholder="Ginger, cardamom, slow-brewed with whole milk." class="ck-input"></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeMenuItemModal()" class="flex-1 btn-ghost text-sm">Cancel</button>
+          <button type="submit" id="item-modal-submit" class="flex-1 btn-primary text-sm">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: DELETE MENU ITEM CONFIRMATION (CUSTOM UI — NO confirm())
+       ========================================================================= -->
+  <div id="delete-item-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="ck-modal-card max-w-sm w-full p-6 text-center space-y-4">
+      <div class="text-4xl">🗑️</div>
+      <h3 class="text-2xl">Delete Menu Item?</h3>
+      <p class="text-sm text-[#4a3528]">
+        Remove <strong id="delete-item-name"></strong> from Copper Kettle's live menu? This updates all table screens immediately.
+      </p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeDeleteItemModal()" class="flex-1 btn-ghost text-sm">Cancel</button>
+        <button type="button" onclick="confirmDeleteMenuItem()" class="flex-1 btn-accent text-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: ORDER CONFIRMATION CELEBRATION SPOTLIGHT OVERLAY
+       ========================================================================= -->
+  <div id="celebration-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="cel-title">
+    <div id="celebration-card" class="ck-modal-card ck-celebration-card max-w-md w-full p-6 sm:p-7 space-y-5 relative my-auto">
+      <button type="button" onclick="closeOrderCelebration()" aria-label="Close celebration overlay"
+        class="absolute top-4 right-4 w-9 h-9 rounded-lg border-2 border-[#2a1a12] bg-[#f3e9dc] font-extrabold hover:bg-[#b5532a] hover:text-[#fffaf2] transition-colors">
+        ✕
+      </button>
+
+      <!-- Top Visual Trio: Animated Copper Checkmark Ring + Steaming Espresso Cup + Ink Stamp -->
+      <div class="flex flex-col items-center text-center space-y-3 pt-1">
+        <div class="flex items-center justify-center gap-4">
+          <!-- Animated SVG Copper Checkmark Ring -->
+          <svg id="cel-check-svg" width="58" height="58" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="25" fill="#f3e9dc" stroke="#d8c5ae" stroke-width="2.5"></circle>
+            <circle class="ck-check-circle" cx="28" cy="28" r="25" stroke="#b5532a" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 28 28)"></circle>
+            <path class="ck-check-mark" d="M17.5 28.5L24.5 35.5L39 20.5" stroke="#2a1a12" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+
+          <!-- Animated Steaming Espresso Cup -->
+          <svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path class="ck-steam-path" d="M22 22 C20 17, 25 14, 22 9" stroke="#b5532a" stroke-width="2.6" stroke-linecap="round"></path>
+            <path class="ck-steam-path delay-1" d="M30 21 C28 15, 33 12, 30 6" stroke="#b5532a" stroke-width="2.6" stroke-linecap="round"></path>
+            <path class="ck-steam-path delay-2" d="M38 22 C36 17, 41 14, 38 9" stroke="#b5532a" stroke-width="2.6" stroke-linecap="round"></path>
+            <path d="M14 27 H44 V40 C44 48 38 53 29 53 C20 53 14 48 14 40 V27 Z" fill="#fffaf2" stroke="#2a1a12" stroke-width="3" stroke-linejoin="round"></path>
+            <path d="M44 31 H49 C52.5 31 55 33.5 55 37 C55 40.5 52.5 43 49 43 H44" stroke="#2a1a12" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M12 56 H46" stroke="#2a1a12" stroke-width="3.2" stroke-linecap="round"></path>
+            <path d="M17 31 H41" stroke="#b5532a" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <!-- Tactile CONFIRMED Ink Stamp Slam -->
+        <div class="pt-0.5">
+          <span id="cel-ink-stamp" class="ck-ink-stamp is-stamped">✓ CONFIRMED</span>
+        </div>
+
+        <div>
+          <h3 id="cel-title" class="text-2xl sm:text-3xl m-0">Order Sent to Kitchen!</h3>
+          <p class="text-xs sm:text-sm text-[#4a3528] mt-1 mb-0">
+            Sit back and relax—our baristas are brewing your order now.
+          </p>
+        </div>
+      </div>
+
+      <!-- Perforated Espresso Token Ticket with Copper-Gold Shimmer Sweep -->
+      <div id="cel-token-ticket" class="token-ticket ck-shimmer-ticket run-shimmer !mt-2 !transform-none">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span id="cel-table-label" class="label" style="color: var(--link-on-strong);">Table 7 · Token</span>
+          <span id="cel-status-badge" class="pill pill-new text-xs">New</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 my-1">
+          <p id="cel-token-code" class="token-code m-0">CK-483</p>
+          <button type="button" onclick="copyActiveTokenCode()"
+            class="px-2.5 py-1.5 rounded-lg bg-[#fffaf2]/10 hover:bg-[#fffaf2]/20 text-[#f2c9a0] text-xs font-extrabold border border-[#f2c9a0]/30">
+            📋 Copy
+          </button>
+        </div>
+
+        <p id="cel-payment-line" class="text-xs text-[#f2c9a0] font-semibold mb-2">
+          UPI (Paid) · ₹462
+        </p>
+
+        <div id="cel-items-preview" class="pt-2 border-t border-dashed border-[#f2c9a0]/30 text-xs text-[#f6e9d8]/90 space-y-1"></div>
+      </div>
+
+      <!-- Celebration Action Buttons -->
+      <div class="space-y-2.5 pt-1">
+        <button type="button" onclick="viewLiveTrackerFromCelebration()" class="w-full btn-primary text-sm sm:text-base">
+          📍 View Live Tracker
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="replayCelebrationEffects()" class="btn-ghost text-xs sm:text-sm py-2">
+            ✨ Replay Effects
+          </button>
+          <button type="button" onclick="startNewOrderFromCelebration()" class="btn-ghost text-xs sm:text-sm py-2">
+            ☕ New Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODULE SCRIPT: FULL-STACK FIREBASE FIRESTORE + AUTH + LEVEL-H QR ENGINE
+       ========================================================================= -->
+  <script type="module">
+/* =========================================================================
+       1. COPPER KETTLE CAFÉ DEFAULT MENU & INITIAL SEED ORDERS
+       ========================================================================= */
+    const DEFAULT_MENU = [
+      {
+        id: 'ck-item-1',
+        name: 'Masala Chai',
+        category: 'Hot Drinks',
+        price: 60,
+        icon: '🍵',
+        inStock: true,
+        stockCount: 30,
+        sortOrder: 0,
+        image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=480&q=80',
+        description: 'Ginger, cardamom, slow-brewed with whole milk.'
+      },
+      {
+        id: 'ck-item-2',
+        name: 'Cold Coffee',
+        category: 'Cold Drinks',
+        price: 140,
+        icon: '🧋',
+        inStock: true,
+        stockCount: 4,
+        sortOrder: 1,
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=480&q=80',
+        description: 'Double shot, milk, ice, a swirl of whipped cream.'
+      },
+      {
+        id: 'ck-item-3',
+        name: 'Paneer Grill Sandwich',
+        category: 'Sandwiches & Snacks',
+        price: 180,
+        icon: '🥪',
+        inStock: true,
+        stockCount: 18,
+        sortOrder: 2,
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=480&q=80',
+        description: 'Tandoori paneer, mint chutney, melted cheese, grilled crisp.'
+      },
+      {
+        id: 'ck-item-4',
+        name: 'Blueberry Cheesecake',
+        category: 'Bakery',
+        price: 220,
+        icon: '🍰',
+        inStock: false,
+        stockCount: 0,
+        sortOrder: 3,
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=480&q=80',
+        description: 'Baked, set overnight, topped with wild blueberry compote.'
+      },
+      {
+        id: 'ck-item-5',
+        name: 'Veg Puff',
+        category: 'Sandwiches & Snacks',
+        price: 45,
+        icon: '🥐',
+        inStock: true,
+        stockCount: 25,
+        sortOrder: 4,
+        image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=480&q=80',
+        description: 'Flaky golden pastry filled with spiced potato and peas.'
+      },
+      {
+        id: 'ck-item-6',
+        name: 'Cappuccino',
+        category: 'Hot Drinks',
+        price: 130,
+        icon: '☕',
+        inStock: true,
+        stockCount: 24,
+        sortOrder: 5,
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=480&q=80',
+        description: 'Rich espresso balanced with steamed milk and dense foam.'
+      },
+      {
+        id: 'ck-item-7',
+        name: 'Iced Americano',
+        category: 'Cold Drinks',
+        price: 120,
+        icon: '🧊',
+        inStock: true,
+        stockCount: 16,
+        sortOrder: 6,
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=480&q=80',
+        description: 'Chilled double-shot house roast poured over crystal clear ice.'
+      },
+      {
+        id: 'ck-item-8',
+        name: 'Butter Croissant',
+        category: 'Bakery',
+        price: 110,
+        icon: '🥐',
+        inStock: true,
+        stockCount: 5,
+        sortOrder: 7,
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=480&q=80',
+        description: '27-layer flaky French butter pastry baked fresh every morning.'
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ck-ord-482',
+        tokenCode: 'CK-482',
+        tableNumber: 7,
+        items: [
+          { id: 'ck-item-1', name: 'Masala Chai', price: 60, qty: 2, icon: '🍵' },
+          { id: 'ck-item-2', name: 'Cold Coffee', price: 140, qty: 1, icon: '🧋' },
+          { id: 'ck-item-3', name: 'Paneer Grill Sandwich', price: 180, qty: 1, icon: '🥪' }
+        ],
+        subtotal: 440,
+        gst: 22,
+        total: 462,
+        paymentMethod: 'UPI',
+        paymentStatus: 'Paid',
+        customerNote: 'Extra mint chutney with the sandwich.',
+        status: 'New',
+        createdAt: new Date(Date.now() - 4 * 60000).toISOString()
+      },
+      {
+        id: 'ck-ord-481',
+        tokenCode: 'CK-481',
+        tableNumber: 3,
+        items: [
+          { id: 'ck-item-6', name: 'Cappuccino', price: 130, qty: 1, icon: '☕' },
+          { id: 'ck-item-5', name: 'Veg Puff', price: 45, qty: 2, icon: '🥐' }
+        ],
+        subtotal: 220,
+        gst: 11,
+        total: 231,
+        paymentMethod: 'Cash',
+        paymentStatus: 'Pending',
+        customerNote: '',
+        status: 'Preparing',
+        createdAt: new Date(Date.now() - 12 * 60000).toISOString()
+      },
+      {
+        id: 'ck-ord-480',
+        tokenCode: 'CK-480',
+        tableNumber: 5,
+        items: [
+          { id: 'ck-item-1', name: 'Masala Chai', price: 60, qty: 3, icon: '🍵' }
+        ],
+        subtotal: 180,
+        gst: 9,
+        total: 189,
+        paymentMethod: 'Card',
+        paymentStatus: 'Paid',
+        customerNote: 'Less sugar',
+        status: 'Ready',
+        createdAt: new Date(Date.now() - 21 * 60000).toISOString()
+      },
+      {
+        id: 'ck-ord-479',
+        tokenCode: 'CK-479',
+        tableNumber: 2,
+        items: [
+          { id: 'ck-item-3', name: 'Paneer Grill Sandwich', price: 180, qty: 1, icon: '🥪' },
+          { id: 'ck-item-2', name: 'Cold Coffee', price: 140, qty: 1, icon: '🧋' }
+        ],
+        subtotal: 320,
+        gst: 16,
+        total: 336,
+        paymentMethod: 'UPI',
+        paymentStatus: 'Paid',
+        customerNote: '',
+        status: 'Served',
+        createdAt: new Date(Date.now() - 35 * 60000).toISOString()
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & FIREBASE GLOBALS (IN-MEMORY FALLBACK — NO localStorage)
+       ========================================================================= */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'copper-kettle-cafe';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let initialOrdersLoaded = false;
+    let knownOrderIds = new Set(DEFAULT_ORDERS.map(o => o.id));
+    let lastKnownOrderStatuses = new Map(DEFAULT_ORDERS.map(o => [o.id, o.status]));
+    let pendingDeleteItemId = null;
+    let activeCelebrationOrder = null;
+    let ownerApiToken = sessionStorage.getItem('ckOwnerToken') || '';
+    async function apiFetch(url, options = {}) {
+      options.headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (ownerApiToken) options.headers.Authorization = 'Bearer ' + ownerApiToken;
+      const r = await fetch(url, options);
+      if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || ('HTTP ' + r.status));
+      return r.status === 204 ? null : r.json();
+    }
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const state = {
+      activeTable: 7,
+      customBaseUrl: '',
+      qrTiltEnabled: false,
+      customerCategory: 'All',
+      ownerStatusFilter: 'All',
+      selectedPayment: 'UPI',
+      cart: {},
+      menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
+      orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
+      myTokens: ['CK-482'],
+      displayedTokenCode: 'CK-482',
+      localTokenCounter: 483,
+      chimeEnabled: true,
+      ownerAuthenticated: true,
+      customerLocked: false,
+      ownerEmail: 'Demo Owner',
+      ownerAuthMode: 'signin',
+      lastSyncTime: null
+    };
+
+    /* =========================================================================
+       3. FIREBASE REAL-TIME BACKEND (STRICT PATHS, AUTH-FIRST, ATOMIC COUNTER)
+       ========================================================================= */
+    function updateHealthBar(modeOverride) {
+      const mode = modeOverride || (isCloudConnected ? 'cloud' : 'local');
+      const dot = document.getElementById('health-db-dot');
+      const text = document.getElementById('health-db-text');
+      const counts = document.getElementById('health-sync-counts');
+      const session = document.getElementById('owner-session-label');
+
+      if (dot && text) {
+        if (mode === 'cloud') {
+          dot.className = 'w-2 h-2 rounded-full bg-[#6f8f5b] live-dot';
+          text.textContent = 'Firestore: Live Sync';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-[#b5532a]';
+          text.textContent = 'Session Mode (Offline Fallback)';
+        }
+      }
+      if (counts) {
+        counts.textContent = `${state.menu.length} menu · ${state.orders.length} orders${state.lastSyncTime ? ' · ' + state.lastSyncTime : ''}`;
+      }
+      if (session) {
+        session.textContent = `👤 ${state.ownerEmail}`;
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        const payload = await apiFetch('/api/state');
+        state.menu = payload.menu || state.menu;
+        state.orders = payload.orders || state.orders;
+        state.lastSyncTime = formatTime(new Date().toISOString());
+        isCloudConnected = true;
+        renderAll(); updateHealthBar('cloud');
+        const es = new EventSource('/api/events');
+        es.onmessage = (ev) => {
+          try { const p=JSON.parse(ev.data); state.menu=p.menu||state.menu; state.orders=p.orders||state.orders; state.lastSyncTime=formatTime(new Date().toISOString()); pruneCartAgainstStock(); renderAll(); updateHealthBar('cloud'); } catch {}
+        };
+        es.onerror = () => updateHealthBar('local');
+      } catch (err) { console.error('Backend init:', err); isCloudConnected=false; updateHealthBar('local'); }
+    }
+
+    async function seedInitialCloudDataIfEmpty() {
+      if (!db || !currentUser) return;
+      const menuColRef = collection(db, 'artifacts', appId, 'public', 'data', 'menu');
+      const existingMenu = await getDocs(menuColRef);
+      if (existingMenu.empty) {
+        await Promise.all(
+          DEFAULT_MENU.map(item =>
+            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'menu', item.id), item)
+          )
+        );
+      }
+
+      const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+      const existingOrders = await getDocs(ordersColRef);
+      if (existingOrders.empty) {
+        const ops = DEFAULT_ORDERS.map(ord =>
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', ord.id), ord)
+        );
+        ops.push(
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'counters'), {
+            orderCounter: 483,
+            dateKey: new Date().toISOString().slice(0, 10)
+          })
+        );
+        await Promise.all(ops);
+      }
+    }
+
+    async function generateNextTokenCode() {
+      try { return (await apiFetch('/api/token',{method:'POST',body:'{}'})).tokenCode; }
+      catch { const code=`CK-${state.localTokenCounter}`; state.localTokenCounter+=1; return code; }
+    }
+
+    /* =========================================================================
+       4. SMART URL DETECTION & LEVEL-H SVG QR STAND (TABLES 1–12)
+       ========================================================================= */
+    function isNonRoutableUrl(urlStr) {
+      try {
+        const lower = (urlStr || '').toLowerCase();
+        if (lower.startsWith('about:') || lower.startsWith('blob:') || lower.startsWith('file:') || lower.startsWith('data:')) return true;
+        const host = new URL(urlStr).hostname.toLowerCase();
+        return host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local') || window.self !== window.top;
+      } catch {
+        return true;
+      }
+    }
+
+    function initSmartUrlDetection() {
+      const currentHref = window.location.href.split('#')[0];
+      const warningEl = document.getElementById('qr-sandbox-warning');
+      const labelEl = document.getElementById('detected-origin-label');
+      const inputEl = document.getElementById('qr-custom-base-url');
+
+      if (isNonRoutableUrl(currentHref)) {
+        warningEl.classList.remove('hidden');
+        labelEl.textContent = currentHref.slice(0, 44) + (currentHref.length > 44 ? '...' : '');
+      } else {
+        warningEl.classList.add('hidden');
+        state.customBaseUrl = currentHref;
+        if (inputEl) inputEl.value = currentHref;
+      }
+    }
+
+    function getActiveBaseUrl() {
+      const custom = (state.customBaseUrl || '').trim().replace(/#.*$/, '');
+      if (custom) return custom;
+      const currentHref = window.location.href.split('#')[0];
+      if (!isNonRoutableUrl(currentHref)) return currentHref;
+      return 'https://copper-kettle.netlify.app';
+    }
+
+    function getTableUrl(tableNum) {
+      return `${getActiveBaseUrl().replace(/\/+$/, '')}#customer-table-${tableNum}`;
+    }
+
+    function handleCustomBaseUrlChange(val) {
+      state.customBaseUrl = val.trim();
+      renderQRStand();
+    }
+
+    function selectTable(num) {
+      state.activeTable = Math.min(12, Math.max(1, parseInt(num, 10) || 7));
+      syncTableLabels();
+      renderQRStand();
+      renderPaymentPanel();
+    }
+
+    function changeCustomerTable(val) {
+      selectTable(val);
+      try { history.replaceState(null, '', `#customer-table-${state.activeTable}`); } catch {}
+      showToast(`Switched to Table ${state.activeTable}`, 'info');
+    }
+
+    function syncTableLabels() {
+      const t = state.activeTable;
+      document.getElementById('nav-table-badge').textContent = `Table ${t}`;
+      document.getElementById('hero-table-eyebrow').textContent = `Table ${t} · Open until 9 pm`;
+      document.getElementById('hero-open-menu-btn').textContent = `Open the Table ${t} menu`;
+      document.getElementById('qr-card-table-tag').textContent = `TABLE ${t}`;
+      document.getElementById('menu-section-heading').textContent = `Table ${t}, tonight's menu`;
+      document.getElementById('phone-bar-title').textContent = `Copper Kettle · Table ${t}`;
+      const sel = document.getElementById('customer-table-switcher');
+      if (sel) sel.value = String(t);
+    }
+
+    function renderQRTableGrid() {
+      const grid = document.getElementById('qr-table-grid');
+      let html = '';
+      for (let i = 1; i <= 12; i++) {
+        const active = state.activeTable === i;
+        html += `
+          <button type="button" onclick="selectTable(${i})"
+            class="tnum py-1.5 rounded-lg text-xs font-extrabold border-2 border-[#2a1a12] transition-all ${
+              active
+                ? 'bg-[#2a1a12] text-[#fffaf2] shadow-[0_3px_0_#b5532a]'
+                : 'bg-[#fffaf2] text-[#2a1a12] hover:bg-[#f3e9dc]'
+            }">
+            T${i}
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function buildLevelHSvg(dataStr, sizePx) {
+      const qr = window.qrcode(0, 'H');
+      qr.addData(dataStr);
+      qr.make();
+      const count = qr.getModuleCount();
+      const pad = 2;
+      const total = count + pad * 2;
+      let path = '';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) path += `M${c + pad},${r + pad}h1v1h-1z`;
+        }
+      }
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges">
+          <rect width="100%" height="100%" fill="#ffffff" />
+          <path d="${path}" fill="#000000" />
+        </svg>
+      `;
+    }
+
+    function renderQRStand() {
+      renderQRTableGrid();
+      const url = getTableUrl(state.activeTable);
+      document.getElementById('qr-url-preview').textContent = url;
+
+      const isDemoUrl = !state.customBaseUrl && isNonRoutableUrl(window.location.href.split('#')[0]);
+      const pill = document.getElementById('qr-routable-pill');
+      if (isDemoUrl) {
+        pill.textContent = 'Set Live URL';
+        pill.className = 'px-2 py-0.5 rounded font-extrabold text-[10px] bg-[#b5532a] text-[#fffaf2]';
+      } else {
+        pill.textContent = '✓ Scannable';
+        pill.className = 'px-2 py-0.5 rounded font-extrabold text-[10px] bg-[#6f8f5b] text-[#fffaf2]';
+      }
+
+      const target = document.getElementById('qr-code-target');
+      try {
+        target.innerHTML = buildLevelHSvg(url, 204);
+      } catch {
+        target.innerHTML = '<div class="w-48 h-48 flex items-center justify-center text-xs font-bold">QR Ready</div>';
+      }
+    }
+
+    function toggleQRTiltPreview() {
+      state.qrTiltEnabled = !state.qrTiltEnabled;
+      const card = document.getElementById('qr-stand-card');
+      const btn = document.getElementById('qr-tilt-toggle-btn');
+      if (state.qrTiltEnabled) {
+        card.classList.remove('is-flat');
+        card.classList.add('is-tilted');
+        btn.textContent = '3D Tilt Preview: ON';
+        btn.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg border-2 border-[#2a1a12] bg-[#b5532a] text-[#fffaf2]';
+      } else {
+        card.classList.remove('is-tilted');
+        card.classList.add('is-flat');
+        btn.textContent = '3D Tilt Preview: OFF';
+        btn.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg border-2 border-[#2a1a12] bg-[#fffaf2] text-[#6b5a4d]';
+      }
+    }
+
+    function simulateQRScan() {
+      state.customerLocked = true;
+      state.ownerAuthenticated = false;
+      updateOwnerLockUI();
+      try { history.replaceState(null, '', `#customer-table-${state.activeTable}`); } catch {}
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Scanned Table ${state.activeTable} QR! Owner Desk locked for customer mode.`, 'success');
+    }
+
+    function copyTableLink() {
+      copyTextToClipboard(getTableUrl(state.activeTable), `Table ${state.activeTable} URL copied!`);
+    }
+
+    /* =========================================================================
+       5. CUSTOMER MENU, CART & LIVE CHECKOUT (#order & #pay)
+       ========================================================================= */
+    function setCustomerCategory(cat) {
+      state.customerCategory = cat;
+      renderCustomerMenu();
+    }
+
+    function renderCustomerMenu() {
+      const categories = ['All', 'Hot Drinks', 'Cold Drinks', 'Sandwiches & Snacks', 'Bakery'];
+      document.getElementById('customer-category-bar').innerHTML = categories.map(cat => `
+        <button type="button" onclick="setCustomerCategory('${cat}')"
+          class="btn-sm-ck ${state.customerCategory === cat ? 'is-active' : ''}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const filtered = state.menu.filter(item =>
+        state.customerCategory === 'All' || item.category === state.customerCategory
+      );
+
+      const listEl = document.getElementById('customer-menu-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="text-center py-8 text-sm font-bold text-[#6b5a4d]">No dishes in this category yet.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const stockCount = Number(item.stockCount ?? (item.inStock ? 25 : 0));
+        const isOut = !item.inStock || stockCount <= 0;
+        const qty = state.cart[item.id] || 0;
+        const lowStockNote = !isOut && stockCount <= 5
+          ? `<p class="text-xs font-extrabold text-[#8f3d1a] mt-1 mb-0 tnum">Only ${stockCount} left today</p>`
+          : '';
+
+        return `
+          <li class="menu-item-card ${isOut ? 'is-out' : ''}">
+            <div class="item-img-wrap flex items-center justify-center">
+              ${item.image ? `
+                <img class="item-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <span class="hidden w-full h-full items-center justify-center text-3xl">${item.icon || '☕'}</span>
+              ` : `<span class="text-3xl">${item.icon || '☕'}</span>`}
+            </div>
+
+            <div class="min-w-0 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base sm:text-lg m-0 leading-tight">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-[#6b5a4d] mt-0.5 mb-2 leading-snug">${escapeHtml(item.description || '')}</p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="price tnum font-extrabold text-base sm:text-lg">₹${item.price}</span>
+                  ${isOut ? `
+                    <span class="stock-tag">Out of stock</span>
+                  ` : `
+                    <span class="qty-stepper" role="group" aria-label="Quantity for ${escapeHtml(item.name)}">
+                      <button type="button" onclick="updateCartQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+                      <output>${qty}</output>
+                      <button type="button" onclick="updateCartQty('${item.id}', 1)" aria-label="Increase quantity" ${qty >= stockCount ? 'disabled' : ''}>+</button>
+                    </span>
+                  `}
+                </div>
+                ${lowStockNote}
+              </div>
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function updateCartQty(itemId, delta) {
+      const item = state.menu.find(m => m.id === itemId);
+      const stockCount = Number(item?.stockCount ?? (item?.inStock ? 25 : 0));
+      if (!item || !item.inStock || stockCount <= 0) {
+        showToast('This item is currently out of stock.', 'warning');
+        return;
+      }
+
+      const current = state.cart[itemId] || 0;
+      const next = current + delta;
+      if (next > stockCount) {
+        showToast(`Only ${stockCount} ${item.name} available today.`, 'warning');
+        return;
+      }
+      if (next <= 0) delete state.cart[itemId];
+      else state.cart[itemId] = next;
+
+      renderCustomerMenu();
+      renderCartAndCheckout();
+    }
+
+    function pruneCartAgainstStock() {
+      Object.keys(state.cart).forEach(id => {
+        const item = state.menu.find(m => m.id === id);
+        const stockCount = Number(item?.stockCount ?? (item?.inStock ? 25 : 0));
+        if (!item || !item.inStock || stockCount <= 0) {
+          delete state.cart[id];
+        } else if (state.cart[id] > stockCount) {
+          state.cart[id] = stockCount;
+        }
+      });
+    }
+
+    function clearCart() {
+      state.cart = {};
+      renderCustomerMenu();
+      renderCartAndCheckout();
+    }
+
+    function getCartSummary() {
+      const items = [];
+      let subtotal = 0;
+      let totalQty = 0;
+      Object.entries(state.cart).forEach(([id, qty]) => {
+        const m = state.menu.find(x => x.id === id);
+        const stockCount = Number(m?.stockCount ?? (m?.inStock ? 25 : 0));
+        if (m && m.inStock && stockCount > 0 && qty > 0) {
+          items.push({ id: m.id, name: m.name, price: m.price, qty, icon: m.icon || '☕' });
+          subtotal += m.price * qty;
+          totalQty += qty;
+        }
+      });
+      const gst = Math.round(subtotal * 0.05);
+      return { items, subtotal, gst, total: subtotal + gst, totalQty };
+    }
+
+    function renderCartAndCheckout() {
+      const { items, subtotal, gst, total, totalQty } = getCartSummary();
+
+      // Phone sticky cart bar
+      document.getElementById('cart-bar-summary').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'} · ₹${total}`;
+      document.getElementById('cart-bar-sub').textContent = totalQty > 0
+        ? 'Incl. 5% GST · Pick how you will pay next'
+        : 'Add items above to start your order';
+
+      // Checkout section summary
+      const listEl = document.getElementById('checkout-items-list');
+      const totalsWrap = document.getElementById('checkout-totals-wrap');
+      const clearBtn = document.getElementById('clear-tray-btn');
+      const confirmBtn = document.getElementById('confirm-order-btn');
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs font-semibold text-[#6b5a4d] py-2 m-0">Your tray is empty. Select items from the <a href="#order" class="underline font-extrabold text-[#b5532a]">Table Menu</a> above.</p>`;
+        totalsWrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        confirmBtn.disabled = true;
+      } else {
+        listEl.innerHTML = items.map(it => `
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[#d8c5ae]/60 last:border-0">
+            <span class="font-bold text-[#2a1a12]">${it.icon} ${escapeHtml(it.name)} <span class="tnum text-[#b5532a]">×${it.qty}</span></span>
+            <span class="tnum font-extrabold text-[#4a3528]">₹${it.price * it.qty}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('checkout-subtotal').textContent = `₹${subtotal}`;
+        document.getElementById('checkout-gst').textContent = `₹${gst}`;
+        document.getElementById('checkout-grand-total').textContent = `₹${total}`;
+        totalsWrap.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        confirmBtn.disabled = false;
+      }
+
+      renderPaymentPanel();
+    }
+
+    function selectPaymentMethod(method) {
+      state.selectedPayment = method;
+      ['Cash', 'Card', 'UPI'].forEach(m => {
+        const btn = document.getElementById(`pay-tab-${m}`);
+        if (btn) btn.classList.toggle('is-selected', m === method);
+      });
+      renderPaymentPanel();
+    }
+
+    function renderPaymentPanel() {
+      const panel = document.getElementById('payment-method-panel');
+      const payLabel = document.getElementById('checkout-pay-label');
+      const { total } = getCartSummary();
+
+      if (state.selectedPayment === 'Cash') {
+        if (payLabel) payLabel.textContent = 'To pay at counter';
+        panel.innerHTML = `
+          <h3 class="mb-1">Pay with cash</h3>
+          <p class="text-sm text-[#4a3528] m-0">
+            Your order goes to the kitchen straight away. Pay the exact amount at the counter when your token is called.
+          </p>
+        `;
+      } else if (state.selectedPayment === 'Card') {
+        if (payLabel) payLabel.textContent = 'To pay on terminal';
+        panel.innerHTML = `
+          <h3 class="mb-1">Pay with card</h3>
+          <p class="text-sm text-[#4a3528] m-0">
+            A staff member brings the card terminal to <strong>Table ${state.activeTable}</strong>. Tap, insert, or swipe—the receipt prints with your token.
+          </p>
+        `;
+      } else {
+        if (payLabel) payLabel.textContent = 'To pay by UPI';
+        const upiUri = `upi://pay?pa=copperkettle@upi&pn=Copper%20Kettle%20Cafe&am=${total || 100}&cu=INR`;
+        let upiSvg = '';
+        try { upiSvg = buildLevelHSvg(upiUri, 108); } catch {}
+        panel.innerHTML = `
+          <h3 class="mb-2">Pay with UPI</h3>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-4">
+            <div id="upi-qr-target" class="bg-white p-2 rounded-xl border-2 border-[#2a1a12] shrink-0">
+              ${upiSvg}
+            </div>
+            <div class="text-sm text-[#4a3528] space-y-1">
+              <p class="m-0">Open GPay, PhonePe, or Paytm and scan this code, or pay to <strong class="text-[#2a1a12]">copperkettle@upi</strong>.</p>
+              <p class="text-xs text-[#6b5a4d] m-0">Tap Confirm Order below to lock in your token number.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function placeCustomerOrder() {
+      const { items, subtotal, gst, total } = getCartSummary();
+      if (items.length === 0) {
+        showToast('Please add at least one item to your tray.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('confirm-order-btn');
+      btn.disabled = true;
+      btn.textContent = 'Generating Token...';
+
+      const customerNote = (document.getElementById('customer-order-note')?.value || '').trim();
+      const tokenCode = await generateNextTokenCode();
+      const nowIso = new Date().toISOString();
+
+      const newOrder = {
+        id: 'ck-ord-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        tokenCode,
+        tableNumber: state.activeTable,
+        items,
+        subtotal,
+        gst,
+        total,
+        paymentMethod: state.selectedPayment,
+        paymentStatus: state.selectedPayment === 'Cash' ? 'Pending' : 'Paid',
+        customerNote,
+        status: 'New',
+        createdAt: nowIso
+      };
+
+      // Decrement finite stock counts locally & in Firestore
+      const stockUpdates = [];
+      items.forEach(it => {
+        const menuItem = state.menu.find(m => m.id === it.id);
+        if (menuItem && typeof menuItem.stockCount === 'number' && menuItem.stockCount <= 20) {
+          menuItem.stockCount = Math.max(0, menuItem.stockCount - it.qty);
+          if (menuItem.stockCount === 0) menuItem.inStock = false;
+          stockUpdates.push({ id: menuItem.id, stockCount: menuItem.stockCount, inStock: menuItem.inStock });
+        }
+      });
+
+      knownOrderIds.add(newOrder.id);
+      lastKnownOrderStatuses.set(newOrder.id, newOrder.status);
+      state.orders.unshift(newOrder);
+      if (!state.myTokens.includes(tokenCode)) state.myTokens.unshift(tokenCode);
+      state.displayedTokenCode = tokenCode;
+      state.cart = {};
+      document.getElementById('customer-order-note').value = '';
+
+      renderAll();
+      openOrderCelebration(newOrder);
+      showToast(`Order confirmed! Your token is ${tokenCode}`, 'success');
+      btn.textContent = '🎟️ Confirm Order & Generate Token';
+      try { await apiFetch('/api/orders',{method:'POST',body:JSON.stringify({order:newOrder,stockUpdates})}); } catch(err){ console.error('Order write error:',err); showToast('Order saved locally; server sync failed.','warning'); }
+    }
+
+    /* =========================================================================
+       6. LIVE PERFORATED TOKEN TICKET & RECENT TOKENS SWITCHER
+       ========================================================================= */
+    function selectDisplayedToken(tokenCode) {
+      state.displayedTokenCode = tokenCode;
+      renderTokenTicket();
+    }
+
+    function getStatusPillClass(status) {
+      if (status === 'New') return 'pill-new';
+      if (status === 'Preparing') return 'pill-prep';
+      if (status === 'Ready') return 'pill-ready';
+      return 'pill-served';
+    }
+
+    function renderTokenTicket() {
+      const order = state.orders.find(o => o.tokenCode === state.displayedTokenCode) || state.orders[0];
+      if (!order) return;
+      state.displayedTokenCode = order.tokenCode;
+
+      // Recent tokens pills
+      const tokensBar = document.getElementById('my-tokens-bar');
+      const pillsEl = document.getElementById('my-tokens-pills');
+      if (state.myTokens.length > 0) {
+        tokensBar.classList.remove('hidden');
+        pillsEl.innerHTML = state.myTokens.slice(0, 6).map(tk => `
+          <button type="button" onclick="selectDisplayedToken('${tk}')"
+            class="tnum px-2.5 py-1 rounded-lg text-xs font-extrabold border-2 border-[#2a1a12] ${
+              tk === order.tokenCode ? 'bg-[#2a1a12] text-[#fffaf2]' : 'bg-[#fffaf2] text-[#2a1a12]'
+            }">
+            ${escapeHtml(tk)}
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('ticket-table-label').textContent = `Your token · Table ${order.tableNumber}`;
+      document.getElementById('ticket-token-code').textContent = order.tokenCode;
+      document.getElementById('ticket-meta-line').textContent =
+        `${order.paymentMethod} (${order.paymentStatus || 'Paid'}) · ₹${order.total} · Show at pickup shelf.`;
+      document.getElementById('ticket-time-label').textContent = formatTime(order.createdAt);
+
+      const badge = document.getElementById('ticket-status-badge');
+      badge.textContent = order.status;
+      badge.className = `pill ${getStatusPillClass(order.status)} text-xs`;
+
+      const noteEl = document.getElementById('ticket-note-line');
+      if (order.customerNote) {
+        noteEl.textContent = `📝 Note: ${order.customerNote}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      // 4-step live status tracker
+      const steps = ['New', 'Preparing', 'Ready', 'Served'];
+      const curIdx = Math.max(0, steps.indexOf(order.status));
+      document.getElementById('ticket-status-steps').innerHTML = steps.map((st, idx) => `
+        <div class="space-y-1">
+          <div class="h-1.5 rounded-full ${idx <= curIdx ? 'bg-[#b5532a]' : 'bg-[#f6e9d8]/20'}"></div>
+          <span class="block text-[10px] font-extrabold ${idx <= curIdx ? 'text-[#f2c9a0]' : 'text-[#f6e9d8]/40'}">${st}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ticket-items-summary').innerHTML = (order.items || []).map(it => `
+        <div class="flex justify-between gap-2">
+          <span>${it.icon || '☕'} ${escapeHtml(it.name)} ×${it.qty}</span>
+          <span class="tnum font-bold text-[#f2c9a0]">₹${it.price * it.qty}</span>
+        </div>
+      `).join('');
+
+      // Sync Ready / Served visual state on the live Token Ticket
+      updateTicketCompletionVisuals(order);
+    }
+
+    function updateTicketCompletionVisuals(order) {
+      const ticketEl = document.getElementById('live-token-ticket');
+      const bannerEl = document.getElementById('ticket-celebration-banner');
+      const bannerText = document.getElementById('ticket-celebration-text');
+      const bannerStamp = document.getElementById('ticket-celebration-stamp');
+      const particlesEl = document.getElementById('ticket-ambient-particles');
+      if (!ticketEl || !bannerEl) return;
+
+      ticketEl.classList.remove('is-ready-glow', 'is-served-glow');
+
+      if (order.status === 'Ready') {
+        ticketEl.classList.add('is-ready-glow');
+        bannerEl.classList.remove('hidden');
+        bannerText.textContent = '🔔 Order Ready for Pickup!';
+        bannerStamp.textContent = 'READY';
+        bannerStamp.className = 'ck-ink-stamp is-stamped text-[10px] py-0.5 px-2';
+        renderTicketAmbientParticles(particlesEl, 'ready');
+      } else if (order.status === 'Served') {
+        ticketEl.classList.add('is-served-glow');
+        bannerEl.classList.remove('hidden');
+        bannerText.textContent = '☕ Order Completed — Enjoy!';
+        bannerStamp.textContent = 'SERVED ✓';
+        bannerStamp.className = 'ck-ink-stamp stamp-sage is-stamped text-[10px] py-0.5 px-2';
+        renderTicketAmbientParticles(particlesEl, 'served');
+      } else {
+        bannerEl.classList.add('hidden');
+        if (particlesEl) {
+          particlesEl.classList.add('hidden');
+          particlesEl.innerHTML = '';
+        }
+      }
+    }
+
+    function renderTicketAmbientParticles(container, mode) {
+      if (!container || prefersReducedMotion()) return;
+      const glyphs = mode === 'served' ? ['✨', '☕', '🌿', '✨', '★'] : ['✨', '♨️', '☕', '✨', '★'];
+      container.classList.remove('hidden');
+      container.innerHTML = glyphs.map((g, i) => `
+        <span class="ck-ticket-particle" style="left:${10 + i * 20}%; bottom:${8 + (i % 2) * 14}%; animation-delay:${i * 0.42}s; color:${mode === 'served' ? '#6f8f5b' : '#b5532a'};">${g}</span>
+      `).join('');
+    }
+
+    function triggerCustomerStatusCelebration(order) {
+      const ticketEl = document.getElementById('live-token-ticket');
+      const stampEl = document.getElementById('ticket-celebration-stamp');
+
+      // Retrigger shimmer & stamp slam
+      if (ticketEl) {
+        ticketEl.classList.remove('run-shimmer');
+        void ticketEl.offsetWidth;
+        ticketEl.classList.add('run-shimmer');
+      }
+      if (stampEl) {
+        stampEl.classList.remove('is-stamped');
+        void stampEl.offsetWidth;
+        stampEl.classList.add('is-stamped');
+      }
+
+      // Celebratory mini confetti burst around the ticket
+      if (ticketEl) {
+        const rect = ticketEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = Math.min(window.innerHeight - 60, Math.max(80, rect.top + rect.height * 0.35));
+        launchMiniBurst(cx, cy, 42, order.status === 'Served' ? 'sage' : 'copper');
+      }
+
+      // Gentle service-bell ding & subtle mobile haptic
+      playServiceBellDing(order.status);
+      if (navigator.vibrate) {
+        try { navigator.vibrate(order.status === 'Ready' ? [50, 40, 90] : [35, 30, 55]); } catch {}
+      }
+    }
+
+    function copyActiveTokenCode() {
+      if (state.displayedTokenCode) {
+        copyTextToClipboard(state.displayedTokenCode, `Token ${state.displayedTokenCode} copied!`);
+      }
+    }
+
+    /* =========================================================================
+       7. OWNER DESK: STATS, PAYMENT BREAKDOWN, LIVE ORDERS TABLE & CSV EXPORT
+       ========================================================================= */
+    function renderOwnerDesk() {
+      const totalOrders = state.orders.length;
+      const waitingOrders = state.orders.filter(o => o.status !== 'Served').length;
+      const totalRevenue = state.orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const outOfStockCount = state.menu.filter(m => !m.inStock || (m.stockCount ?? 1) <= 0).length;
+
+      document.getElementById('stat-total-orders').textContent = totalOrders;
+      document.getElementById('stat-waiting-orders').textContent = waitingOrders;
+      document.getElementById('stat-revenue').textContent = `₹${totalRevenue.toLocaleString('en-IN')}`;
+      document.getElementById('stat-out-of-stock').textContent = outOfStockCount;
+
+      const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+      document.getElementById('owner-date-eyebrow').textContent = `Owner desk · ${todayStr}`;
+
+      // Payment Breakdown
+      const sums = { Cash: 0, Card: 0, UPI: 0 };
+      const cnts = { Cash: 0, Card: 0, UPI: 0 };
+      state.orders.forEach(o => {
+        const m = ['Cash', 'Card', 'UPI'].includes(o.paymentMethod) ? o.paymentMethod : 'Cash';
+        sums[m] += Number(o.total) || 0;
+        cnts[m] += 1;
+      });
+      const denom = (sums.Cash + sums.Card + sums.UPI) || 1;
+      document.getElementById('owner-payment-breakdown').innerHTML = [
+        { k: 'UPI', icon: '📲' },
+        { k: 'Card', icon: '💳' },
+        { k: 'Cash', icon: '💵' }
+      ].map(pm => {
+        const pct = Math.round((sums[pm.k] / denom) * 100);
+        return `
+          <div class="bg-[#fffaf2] border-2 border-[#2a1a12] rounded-xl p-3.5 shadow-[0_4px_0_#d8c5ae]">
+            <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+              <span>${pm.icon} ${pm.k}</span>
+              <span class="tnum text-[#6b5a4d]">${cnts[pm.k]} ord (${pct}%)</span>
+            </div>
+            <p class="tnum font-extrabold text-xl m-0 mb-2" style="font-family: var(--font-display);">₹${sums[pm.k].toLocaleString('en-IN')}</p>
+            <div class="h-2 rounded-full bg-[#f3e9dc] border border-[#2a1a12] overflow-hidden">
+              <div class="h-full bg-[#b5532a]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderOwnerOrders();
+    }
+
+    function setOwnerStatusFilter(st) {
+      state.ownerStatusFilter = st;
+      renderOwnerOrders();
+    }
+
+    function getNextOrderStatus(status) {
+      if (status === 'New') return { next: 'Preparing', label: 'Start Preparing →' };
+      if (status === 'Preparing') return { next: 'Ready', label: 'Mark Ready →' };
+      if (status === 'Ready') return { next: 'Served', label: 'Mark Served ✓' };
+      return null;
+    }
+
+    function renderOwnerOrders() {
+      const filters = ['All', 'Active', 'New', 'Preparing', 'Ready', 'Served'];
+      document.getElementById('owner-status-filters').innerHTML = filters.map(st => {
+        const count = st === 'All'
+          ? state.orders.length
+          : st === 'Active'
+            ? state.orders.filter(o => o.status !== 'Served').length
+            : state.orders.filter(o => o.status === st).length;
+        return `
+          <button type="button" onclick="setOwnerStatusFilter('${st}')"
+            class="btn-sm-ck tnum ${state.ownerStatusFilter === st ? 'is-active' : ''}">
+            ${st} (${count})
+          </button>
+        `;
+      }).join('');
+
+      const q = (document.getElementById('owner-token-search')?.value || '').trim().toLowerCase();
+      const filtered = state.orders.filter(o => {
+        const matchStatus = state.ownerStatusFilter === 'All'
+          ? true
+          : state.ownerStatusFilter === 'Active'
+            ? o.status !== 'Served'
+            : o.status === state.ownerStatusFilter;
+        const matchQ = !q ||
+          (o.tokenCode || '').toLowerCase().includes(q) ||
+          `table ${o.tableNumber}`.includes(q) ||
+          String(o.tableNumber) === q;
+        return matchStatus && matchQ;
+      });
+
+      const tbody = document.getElementById('owner-orders-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-sm font-bold text-[#6b5a4d]">No orders match this filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => {
+        const itemsText = (o.items || []).map(i => `${i.qty} ${escapeHtml(i.name)}`).join(', ');
+        const isPaid = (o.paymentStatus || 'Paid') === 'Paid';
+        const nextStep = getNextOrderStatus(o.status);
+
+        return `
+          <tr id="owner-row-${o.id}">
+            <td class="tok">
+              ${escapeHtml(o.tokenCode)}
+              <span class="block text-[11px] font-semibold text-[#6b5a4d] mt-0.5">${formatTime(o.createdAt)}</span>
+            </td>
+            <td class="tnum font-extrabold">Table ${o.tableNumber}</td>
+            <td>
+              <span class="font-semibold text-[#2a1a12]">${itemsText}</span>
+              ${o.customerNote ? `<span class="block text-xs font-bold text-[#b5532a] mt-1">📝 ${escapeHtml(o.customerNote)}</span>` : ''}
+            </td>
+            <td>
+              <div class="flex flex-col items-start gap-1">
+                <span class="font-extrabold text-xs">${escapeHtml(o.paymentMethod)}</span>
+                <button type="button" onclick="toggleOrderPaymentStatus('${o.id}')"
+                  class="text-[11px] font-extrabold px-2 py-0.5 rounded border-2 border-[#2a1a12] ${
+                    isPaid ? 'bg-[#6f8f5b] text-[#fffaf2]' : 'bg-[#f3e9dc] text-[#b5532a]'
+                  }">
+                  ${isPaid ? '✓ Paid' : '⏳ Pending'}
+                </button>
+              </div>
+            </td>
+            <td class="tnum font-extrabold text-base">₹${o.total}</td>
+            <td>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="owner-pill-${o.id}" class="pill ${getStatusPillClass(o.status)}">${o.status}</span>
+                ${nextStep ? `
+                  <button type="button" onclick="advanceOrderStatus('${o.id}', '${nextStep.next}', event)"
+                    class="btn-sm-ck text-xs py-1 px-2.5 bg-[#2a1a12] text-[#fffaf2] hover:bg-[#b5532a]">
+                    ${nextStep.label}
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function advanceOrderStatus(orderId, nextStatus, evt) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      // Capture clicked button coordinates for localized sparkle pop before re-render
+      let popX = window.innerWidth * 0.72;
+      let popY = window.innerHeight * 0.5;
+      if (evt && evt.currentTarget) {
+        const rect = evt.currentTarget.getBoundingClientRect();
+        popX = rect.left + rect.width / 2;
+        popY = rect.top + rect.height / 2;
+      }
+
+      order.status = nextStatus;
+      lastKnownOrderStatuses.set(order.id, nextStatus);
+      renderOwnerDesk();
+      renderTokenTicket();
+      showToast(`Token ${order.tokenCode} → ${nextStatus}`, 'success');
+
+      // Owner Desk Completion Feedback on Ready / Served
+      if (nextStatus === 'Ready' || nextStatus === 'Served') {
+        launchMiniBurst(popX, popY, 34, nextStatus === 'Served' ? 'sage' : 'copper');
+        playServiceBellDing(nextStatus);
+
+        const rowEl = document.getElementById(`owner-row-${orderId}`);
+        const pillEl = document.getElementById(`owner-pill-${orderId}`);
+        if (rowEl) {
+          rowEl.classList.remove('ck-row-sweep');
+          void rowEl.offsetWidth;
+          rowEl.classList.add('ck-row-sweep');
+        }
+        if (pillEl) {
+          pillEl.classList.remove('ck-pill-bounce');
+          void pillEl.offsetWidth;
+          pillEl.classList.add('ck-pill-bounce');
+        }
+
+        // Also trigger live ticket celebration if this is the customer's displayed token
+        if (order.tokenCode === state.displayedTokenCode) {
+          triggerCustomerStatusCelebration(order);
+        }
+      }
+
+      try { await apiFetch('/api/owner/orders/'+encodeURIComponent(orderId),{method:'PATCH',body:JSON.stringify({status:nextStatus})}); } catch(err){ console.error(err); }
+    }
+
+    async function toggleOrderPaymentStatus(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const next = (order.paymentStatus || 'Paid') === 'Paid' ? 'Pending' : 'Paid';
+      order.paymentStatus = next;
+      renderOwnerOrders();
+      renderTokenTicket();
+      showToast(`Token ${order.tokenCode} marked ${next}`, 'info');
+
+      try { await apiFetch('/api/owner/orders/'+encodeURIComponent(orderId),{method:'PATCH',body:JSON.stringify({paymentStatus:next})}); } catch(err){ console.error(err); }
+    }
+
+    function exportDailySalesCSV() {
+      if (state.orders.length === 0) {
+        showToast('No orders to export yet.', 'warning');
+        return;
+      }
+      const headers = ['Token', 'Time', 'Table', 'Items', 'Subtotal', 'GST', 'Total', 'Payment Method', 'Payment Status', 'Order Status', 'Note'];
+      const rows = state.orders.map(o => [
+        o.tokenCode,
+        o.createdAt,
+        `Table ${o.tableNumber}`,
+        (o.items || []).map(i => `${i.name} x${i.qty}`).join('; '),
+        o.subtotal ?? 0,
+        o.gst ?? 0,
+        o.total ?? 0,
+        o.paymentMethod,
+        o.paymentStatus || 'Paid',
+        o.status,
+        o.customerNote || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `copper-kettle-sales-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Daily sales CSV downloaded!', 'success');
+    }
+
+    /* =========================================================================
+       8. STOCK CONTROL SECTION & MENU CRUD (#stock)
+       ========================================================================= */
+    function renderStockControl() {
+      const listEl = document.getElementById('owner-stock-list');
+      let lowCount = 0;
+      let outCount = 0;
+
+      listEl.innerHTML = state.menu.map(item => {
+        const count = Number(item.stockCount ?? (item.inStock ? 25 : 0));
+        const isOut = !item.inStock || count <= 0;
+        if (isOut) outCount++;
+        else if (count <= 5) lowCount++;
+
+        let badgeHtml = '';
+        if (isOut) badgeHtml = `<span class="badge-out">Out of stock</span>`;
+        else if (count <= 5) badgeHtml = `<span class="badge-low tnum">${count} left</span>`;
+        else if (count > 20) badgeHtml = `<span class="badge-ok">Plenty</span>`;
+        else badgeHtml = `<span class="badge-ok tnum">${count} in stock</span>`;
+
+        return `
+          <li class="stock-row ${isOut ? 'out' : ''}">
+            <div class="min-w-0">
+              <strong class="stock-item-title block text-sm sm:text-base">${item.icon || '☕'} ${escapeHtml(item.name)}</strong>
+              <span class="text-xs font-semibold text-[#6b5a4d] tnum">${escapeHtml(item.category)} · ₹${item.price}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${badgeHtml}
+
+              <!-- Quick Stock Count Stepper -->
+              <div class="inline-flex items-center border-2 border-[#2a1a12] rounded-lg bg-[#fffaf2] overflow-hidden">
+                <button type="button" onclick="adjustItemStock('${item.id}', -1)" class="w-7 h-7 font-extrabold hover:bg-[#b5532a] hover:text-[#fffaf2]">−</button>
+                <span class="tnum px-2 text-xs font-extrabold">${count}</span>
+                <button type="button" onclick="adjustItemStock('${item.id}', 1)" class="w-7 h-7 font-extrabold hover:bg-[#b5532a] hover:text-[#fffaf2]">+</button>
+              </div>
+
+              <!-- One-Click In Stock / Sold Out Toggle -->
+              <button type="button" onclick="toggleItemStock('${item.id}')"
+                class="px-2.5 py-1 rounded-lg border-2 border-[#2a1a12] text-xs font-extrabold ${
+                  isOut ? 'bg-[#6f8f5b] text-[#fffaf2]' : 'bg-[#2a1a12] text-[#fffaf2]'
+                }">
+                ${isOut ? 'Restock' : 'Mark Out'}
+              </button>
+
+              <button type="button" onclick="openEditItemModal('${item.id}')" title="Edit Item"
+                class="w-8 h-8 rounded-lg border-2 border-[#2a1a12] bg-[#fffaf2] text-xs hover:bg-[#f3e9dc]">✏️</button>
+              <button type="button" onclick="openDeleteItemModal('${item.id}')" title="Delete Item"
+                class="w-8 h-8 rounded-lg border-2 border-[#2a1a12] bg-[#fffaf2] text-xs hover:bg-[#b5532a] hover:text-white">🗑️</button>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      document.getElementById('inv-snap-total').textContent = state.menu.length;
+      document.getElementById('inv-snap-low').textContent = lowCount;
+      document.getElementById('inv-snap-out').textContent = outCount;
+      document.getElementById('stock-last-check').textContent =
+        `Last stock check: ${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}, ${formatTime(new Date().toISOString())}.`;
+    }
+
+    async function adjustItemStock(itemId, delta) {
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      const nextCount = Math.max(0, Number(item.stockCount ?? (item.inStock ? 25 : 0)) + delta);
+      item.stockCount = nextCount;
+      item.inStock = nextCount > 0;
+      pruneCartAgainstStock();
+      renderAll();
+
+      try { await apiFetch('/api/owner/menu/'+encodeURIComponent(itemId),{method:'PATCH',body:JSON.stringify({stockCount:item.stockCount,inStock:item.inStock})}); } catch(err){ console.error(err); }
+    }
+
+    async function toggleItemStock(itemId) {
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      const currentlyOut = !item.inStock || (item.stockCount ?? 0) <= 0;
+      if (currentlyOut) {
+        item.inStock = true;
+        item.stockCount = Math.max(10, Number(item.stockCount) || 10);
+      } else {
+        item.inStock = false;
+        item.stockCount = 0;
+      }
+      pruneCartAgainstStock();
+      renderAll();
+      showToast(`${item.name} is now ${item.inStock ? 'In Stock' : 'Out of Stock'}`, item.inStock ? 'success' : 'warning');
+
+      try { await apiFetch('/api/owner/menu/'+encodeURIComponent(itemId),{method:'PATCH',body:JSON.stringify({inStock:item.inStock,stockCount:item.stockCount})}); } catch(err){ console.error(err); }
+    }
+
+    function openAddItemModal() {
+      document.getElementById('item-modal-title').textContent = 'Add Menu Item';
+      document.getElementById('item-modal-submit').textContent = 'Add to Menu';
+      document.getElementById('menu-item-form').reset();
+      document.getElementById('form-item-id').value = '';
+      document.getElementById('form-item-stock').value = '25';
+      document.getElementById('form-item-icon').value = '☕';
+      const m = document.getElementById('menu-item-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEditItemModal(itemId) {
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      document.getElementById('item-modal-title').textContent = 'Edit Menu Item';
+      document.getElementById('item-modal-submit').textContent = 'Save Changes';
+      document.getElementById('form-item-id').value = item.id;
+      document.getElementById('form-item-name').value = item.name;
+      document.getElementById('form-item-category').value = item.category;
+      document.getElementById('form-item-price').value = item.price;
+      document.getElementById('form-item-stock').value = item.stockCount ?? (item.inStock ? 25 : 0);
+      document.getElementById('form-item-icon').value = item.icon || '☕';
+      document.getElementById('form-item-image').value = item.image || '';
+      document.getElementById('form-item-desc').value = item.description || '';
+      const m = document.getElementById('menu-item-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeMenuItemModal() {
+      const m = document.getElementById('menu-item-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function handleSaveMenuItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('form-item-id').value.trim();
+      const name = document.getElementById('form-item-name').value.trim();
+      const category = document.getElementById('form-item-category').value;
+      const price = parseInt(document.getElementById('form-item-price').value, 10);
+      const stockCount = Math.max(0, parseInt(document.getElementById('form-item-stock').value, 10) || 0);
+      const icon = document.getElementById('form-item-icon').value.trim() || '☕';
+      const image = document.getElementById('form-item-image').value.trim();
+      const description = document.getElementById('form-item-desc').value.trim();
+
+      if (!name || isNaN(price) || price <= 0) return;
+
+      if (id) {
+        const item = state.menu.find(m => m.id === id);
+        if (item) {
+          const updated = { name, category, price, stockCount, inStock: stockCount > 0, icon, image, description };
+          Object.assign(item, updated);
+          closeMenuItemModal();
+          renderAll();
+          showToast(`Updated "${name}"`, 'success');
+          try { await apiFetch('/api/owner/menu/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(updated)}); } catch(err){ console.error(err); }
+        }
+      } else {
+        const newItem = {
+          id: 'ck-item-' + Date.now(),
+          name, category, price, stockCount, inStock: stockCount > 0, icon, image, description,
+          sortOrder: -Date.now()
+        };
+        state.menu.unshift(newItem);
+        closeMenuItemModal();
+        renderAll();
+        showToast(`Added "${name}" to menu!`, 'success');
+        try { await apiFetch('/api/owner/menu',{method:'POST',body:JSON.stringify(newItem)}); } catch(err){ console.error(err); }
+      }
+    }
+
+    function openDeleteItemModal(itemId) {
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      pendingDeleteItemId = itemId;
+      document.getElementById('delete-item-name').textContent = item.name;
+      const m = document.getElementById('delete-item-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDeleteItemModal() {
+      pendingDeleteItemId = null;
+      const m = document.getElementById('delete-item-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function confirmDeleteMenuItem() {
+      if (!pendingDeleteItemId) return;
+      const id = pendingDeleteItemId;
+      const item = state.menu.find(m => m.id === id);
+      closeDeleteItemModal();
+      state.menu = state.menu.filter(m => m.id !== id);
+      delete state.cart[id];
+      renderAll();
+      showToast(`Deleted "${item?.name || 'item'}"`, 'warning');
+
+      try { await apiFetch('/api/owner/menu/'+encodeURIComponent(id),{method:'DELETE'}); } catch(err){ console.error(err); }
+    }
+
+    /* =========================================================================
+       9. OWNER AUTHENTICATION & CUSTOMER MODE LOCK
+       ========================================================================= */
+    function updateOwnerLockUI() {
+      const locked = state.customerLocked && !state.ownerAuthenticated;
+      document.getElementById('owner-locked-gate').classList.toggle('hidden', !locked);
+      document.getElementById('owner-desk-content').classList.toggle('hidden', locked);
+      document.getElementById('stock-locked-notice').classList.toggle('hidden', !locked);
+      document.getElementById('stock-owner-content').classList.toggle('hidden', locked);
+
+      document.getElementById('nav-owner-icon').textContent = locked ? '🔐' : '🔓';
+      document.getElementById('nav-owner-text').textContent = locked ? 'Owner Login' : 'Owner Desk';
+    }
+
+    function handleNavOwnerBtn() {
+      if (state.customerLocked && !state.ownerAuthenticated) {
+        openOwnerAuthModal();
+      } else {
+        document.getElementById('kitchen').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function handleOwnerDeskLinkClick(e) {
+      if (state.customerLocked && !state.ownerAuthenticated) {
+        e.preventDefault();
+        openOwnerAuthModal();
+      }
+    }
+
+    function openOwnerAuthModal() {
+      document.getElementById('owner-auth-error').classList.add('hidden');
+      const m = document.getElementById('owner-auth-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeOwnerAuthModal() {
+      const m = document.getElementById('owner-auth-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setOwnerAuthMode(mode) {
+      state.ownerAuthMode = mode;
+      const sIn = document.getElementById('auth-tab-signin');
+      const sUp = document.getElementById('auth-tab-signup');
+      const btn = document.getElementById('owner-auth-submit-btn');
+      if (mode === 'signin') {
+        sIn.className = 'py-2 rounded-lg text-xs font-extrabold bg-[#2a1a12] text-[#fffaf2]';
+        sUp.className = 'py-2 rounded-lg text-xs font-extrabold text-[#4a3528]';
+        btn.textContent = 'Sign In to Owner Desk';
+      } else {
+        sUp.className = 'py-2 rounded-lg text-xs font-extrabold bg-[#2a1a12] text-[#fffaf2]';
+        sIn.className = 'py-2 rounded-lg text-xs font-extrabold text-[#4a3528]';
+        btn.textContent = 'Create Owner Account';
+      }
+    }
+
+    async function handleOwnerEmailAuth(e) {
+      e.preventDefault(); const email=document.getElementById('owner-auth-email').value.trim(); const password=document.getElementById('owner-auth-password').value; const errEl=document.getElementById('owner-auth-error'); errEl.classList.add('hidden');
+      try { const r=await apiFetch('/api/owner/login',{method:'POST',body:JSON.stringify({email,password})}); ownerApiToken=r.token; sessionStorage.setItem('ckOwnerToken',ownerApiToken); state.ownerAuthenticated=true; state.customerLocked=false; state.ownerEmail=r.email; closeOwnerAuthModal(); updateOwnerLockUI(); updateHealthBar(); showToast('Welcome back, '+r.email+'!','success'); document.getElementById('kitchen').scrollIntoView({behavior:'smooth'}); }
+      catch(err){ errEl.textContent=err.message||'Sign-in failed.'; errEl.classList.remove('hidden'); }
+    }
+
+    async function handleDemoOwnerAccess() {
+      try { const r=await apiFetch('/api/owner/login',{method:'POST',body:JSON.stringify({demo:true})}); ownerApiToken=r.token; sessionStorage.setItem('ckOwnerToken',ownerApiToken); state.ownerAuthenticated=true; state.customerLocked=false; state.ownerEmail='Demo Owner'; closeOwnerAuthModal(); updateOwnerLockUI(); updateHealthBar(); showToast('Owner Desk unlocked!','success'); document.getElementById('kitchen').scrollIntoView({behavior:'smooth'}); } catch(err){ showToast('Owner login failed.','warning'); }
+    }
+
+    function handleOwnerSignOut() {
+      state.ownerAuthenticated = false;
+      state.customerLocked = true;
+      updateOwnerLockUI();
+      showToast('Owner Desk locked. Customer Mode active.', 'info');
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       10. CELEBRATION OVERLAY, WEB AUDIO SYNTHESIS, HIGH-DPI PARTICLE ENGINE
+       ========================================================================= */
+    function openOrderCelebration(order) {
+      activeCelebrationOrder = order;
+      const modal = document.getElementById('celebration-modal');
+      const card = document.getElementById('celebration-card');
+      if (!modal || !card) return;
+
+      document.getElementById('cel-table-label').textContent = `Table ${order.tableNumber} · Token`;
+      document.getElementById('cel-token-code').textContent = order.tokenCode;
+      document.getElementById('cel-payment-line').textContent =
+        `${order.paymentMethod} (${order.paymentStatus || 'Paid'}) · ₹${order.total}`;
+
+      const badge = document.getElementById('cel-status-badge');
+      badge.textContent = order.status;
+      badge.className = `pill ${getStatusPillClass(order.status)} text-xs`;
+
+      document.getElementById('cel-items-preview').innerHTML = (order.items || []).map(it => `
+        <div class="flex justify-between gap-2">
+          <span>${it.icon || '☕'} ${escapeHtml(it.name)} ×${it.qty}</span>
+          <span class="tnum font-bold text-[#f2c9a0]">₹${it.price * it.qty}</span>
+        </div>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      retriggerCelebrationAnimations();
+      launchDualCornerCannon();
+      playOrderConfirmArpeggio();
+
+      // Subtle mobile haptic pulse
+      if (navigator.vibrate) {
+        try { navigator.vibrate([40, 30, 80]); } catch {}
+      }
+    }
+
+    function retriggerCelebrationAnimations() {
+      const card = document.getElementById('celebration-card');
+      const stamp = document.getElementById('cel-ink-stamp');
+      const ticket = document.getElementById('cel-token-ticket');
+      const svg = document.getElementById('cel-check-svg');
+
+      if (card) {
+        card.classList.remove('ck-celebration-card', 'is-impact');
+        void card.offsetWidth;
+        card.classList.add('ck-celebration-card');
+        if (!prefersReducedMotion()) {
+          setTimeout(() => {
+            card.classList.add('is-impact');
+            setTimeout(() => card.classList.remove('is-impact'), 320);
+          }, 560);
+        }
+      }
+      if (stamp) {
+        stamp.classList.remove('is-stamped');
+        void stamp.offsetWidth;
+        stamp.classList.add('is-stamped');
+      }
+      if (ticket) {
+        ticket.classList.remove('run-shimmer');
+        void ticket.offsetWidth;
+        ticket.classList.add('run-shimmer');
+      }
+      if (svg) {
+        const clone = svg.cloneNode(true);
+        svg.parentNode.replaceChild(clone, svg);
+      }
+    }
+
+    function replayCelebrationEffects() {
+      retriggerCelebrationAnimations();
+      launchDualCornerCannon();
+      playOrderConfirmArpeggio();
+      if (navigator.vibrate) {
+        try { navigator.vibrate([40, 30, 80]); } catch {}
+      }
+    }
+
+    function closeOrderCelebration() {
+      const modal = document.getElementById('celebration-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function viewLiveTrackerFromCelebration() {
+      closeOrderCelebration();
+      document.getElementById('live-token-ticket')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function startNewOrderFromCelebration() {
+      closeOrderCelebration();
+      document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* Synthesized Web Audio Cafe Chimes (Acoustic Bell / Marimba Arpeggio + Service Bell) */
+    let audioCtx = null;
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playOrderConfirmArpeggio() {
+      if (!state.chimeEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Warm Cmaj9 acoustic marimba/bell arpeggio
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        notes.forEach((freq, idx) => {
+          const t = now + idx * 0.085;
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 2, t);
+
+          const overGain = ctx.createGain();
+          overGain.gain.setValueAtTime(0.18, t);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+
+          osc.connect(gain);
+          overtone.connect(overGain);
+          overGain.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(t);
+          overtone.start(t);
+          osc.stop(t + 0.75);
+          overtone.stop(t + 0.75);
+        });
+      } catch {}
+    }
+
+    function playServiceBellDing(status) {
+      if (!state.chimeEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const tones = status === 'Served' ? [783.99, 1046.5] : [880, 1318.51];
+        tones.forEach((freq, idx) => {
+          const t = now + idx * 0.11;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.13, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.68);
+        });
+      } catch {}
+    }
+
+    function playCafeChime() {
+      playServiceBellDing('Ready');
+    }
+
+    function syncSoundToggleUI() {
+      const ownerBtn = document.getElementById('chime-toggle-btn');
+      const navIcon = document.getElementById('nav-sound-icon');
+      const navBtn = document.getElementById('nav-sound-btn');
+      if (ownerBtn) ownerBtn.textContent = state.chimeEnabled ? '🔔 Chime: ON' : '🔕 Chime: OFF';
+      if (navIcon) navIcon.textContent = state.chimeEnabled ? '🔔' : '🔕';
+      if (navBtn) navBtn.classList.toggle('opacity-60', !state.chimeEnabled);
+    }
+
+    function toggleOrderChime() {
+      state.chimeEnabled = !state.chimeEnabled;
+      syncSoundToggleUI();
+      if (state.chimeEnabled) playServiceBellDing('Ready');
+      showToast(state.chimeEnabled ? 'Cafe sound effects unmuted' : 'Cafe sound effects muted', 'info');
+    }
+
+    /* High-DPI Canvas Particle Engine (Dual-Corner Cannon + Coffee Beans + Localized Sparkles) */
+    let activeParticles = [];
+    let particleRafId = null;
+
+    function ensureParticleLoop() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (particleRafId) return;
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const next = [];
+        for (let i = 0; i < activeParticles.length; i++) {
+          const p = activeParticles[i];
+          p.life += 1;
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx + Math.sin(p.life * p.wobbleSpeed + p.phase) * p.wobbleAmp;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.tilt += p.vTilt;
+
+          if (p.life > p.fadeStart) {
+            p.alpha -= p.fadeStep;
+          }
+
+          if (p.alpha > 0.01 && p.y < h + 40 && p.x > -50 && p.x < w + 50) {
+            next.push(p);
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+
+            if (p.shape === 'bean') {
+              // Rotating 3D-style roasted coffee bean
+              const scaleY = 0.65 + 0.35 * Math.abs(Math.cos(p.tilt));
+              ctx.scale(1, scaleY);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 0.72, p.size * 0.48, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#f2c9a0';
+              ctx.lineWidth = 1.25;
+              ctx.beginPath();
+              ctx.moveTo(-p.size * 0.52, 0);
+              ctx.quadraticCurveTo(0, -p.size * 0.16, p.size * 0.52, 0);
+              ctx.stroke();
+            } else if (p.shape === 'sparkle') {
+              // 4-point golden sparkle star
+              ctx.fillStyle = p.color;
+              const r = p.size * 0.75;
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const rad = k % 2 === 0 ? r : r * 0.32;
+                const ang = (k * Math.PI) / 4;
+                const px = Math.cos(ang) * rad;
+                const py = Math.sin(ang) * rad;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              // Fluttering 3D ribbon
+              ctx.scale(1, Math.cos(p.tilt));
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size * 0.28, p.size, p.size * 0.56);
+            }
+            ctx.restore();
+          }
+        }
+
+        activeParticles = next;
+        if (activeParticles.length > 0) {
+          particleRafId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          particleRafId = null;
+        }
+      }
+      particleRafId = requestAnimationFrame(tick);
+    }
+
+    function launchDualCornerCannon() {
+      if (prefersReducedMotion()) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const palette = ['#b5532a', '#2a1a12', '#e5a95c', '#6f8f5b', '#fffaf2'];
+
+      const fireCorner = (originX, dirX) => {
+        for (let i = 0; i < 65; i++) {
+          const rand = Math.random();
+          const shape = rand < 0.22 ? 'bean' : rand < 0.42 ? 'sparkle' : 'ribbon';
+          const angle = (-Math.PI / 2) + dirX * (0.28 + Math.random() * 0.62);
+          const speed = 10 + Math.random() * 13;
+          activeParticles.push({
+            x: originX,
+            y: h - 14,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (2 + Math.random() * 3),
+            gravity: shape === 'bean' ? 0.34 : 0.26,
+            drag: 0.985,
+            size: shape === 'bean' ? 9 + Math.random() * 4 : 7 + Math.random() * 6,
+            color: shape === 'bean' ? (Math.random() < 0.5 ? '#2a1a12' : '#5e2710')
+              : shape === 'sparkle' ? '#e5a95c'
+              : palette[Math.floor(Math.random() * palette.length)],
+            shape,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            tilt: Math.random() * Math.PI,
+            vTilt: 0.08 + Math.random() * 0.14,
+            wobbleAmp: shape === 'ribbon' ? 0.85 : 0.25,
+            wobbleSpeed: 0.07 + Math.random() * 0.06,
+            phase: Math.random() * Math.PI * 2,
+            life: 0,
+            fadeStart: 58 + Math.floor(Math.random() * 28),
+            fadeStep: 0.022,
+            alpha: 1
+          });
+        }
+      };
+
+      fireCorner(18, 1);
+      fireCorner(w - 18, -1);
+      ensureParticleLoop();
+    }
+
+    function launchMiniBurst(cx, cy, count = 34, theme = 'copper') {
+      if (prefersReducedMotion()) return;
+      const palette = theme === 'sage'
+        ? ['#6f8f5b', '#e5a95c', '#fffaf2', '#b5532a', '#2a1a12']
+        : ['#b5532a', '#e5a95c', '#fffaf2', '#2a1a12', '#6f8f5b'];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 3.5 + Math.random() * 6.5;
+        const shape = Math.random() < 0.45 ? 'sparkle' : 'ribbon';
+        activeParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          gravity: 0.22,
+          drag: 0.96,
+          size: 5 + Math.random() * 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          tilt: Math.random() * Math.PI,
+          vTilt: 0.1 + Math.random() * 0.14,
+          wobbleAmp: 0.35,
+          wobbleSpeed: 0.09,
+          phase: Math.random() * Math.PI * 2,
+          life: 0,
+          fadeStart: 28 + Math.floor(Math.random() * 16),
+          fadeStep: 0.035,
+          alpha: 1
+        });
+      }
+      ensureParticleLoop();
+    }
+
+    function launchCopperConfetti() {
+      launchDualCornerCannon();
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-[#2a1a12] text-[#fffaf2] border-[#6f8f5b]'
+        : type === 'warning' ? 'bg-[#b5532a] text-[#fffaf2] border-[#2a1a12]'
+        : 'bg-[#fffaf2] text-[#2a1a12] border-[#2a1a12]';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border-2 shadow-[4px_5px_0_rgba(42,26,18,0.4)] text-xs sm:text-sm font-extrabold transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 280);
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg, 'success');
+      } catch {
+        showToast('Could not copy automatically.', 'warning');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu-drawer').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu-drawer').classList.add('hidden');
+    }
+
+    function formatTime(iso) {
+      try { return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+      catch { return ''; }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseHashRoute() {
+      const hash = window.location.hash.replace('#', '').trim();
+      const match = hash.match(/^customer-table-(\d+)$/i);
+      if (match) {
+        state.activeTable = Math.min(12, Math.max(1, parseInt(match[1], 10) || 7));
+        state.customerLocked = true;
+        state.ownerAuthenticated = false;
+        syncTableLabels();
+        updateOwnerLockUI();
+        renderQRStand();
+        setTimeout(() => document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' }), 150);
+      }
+    }
+    window.addEventListener('hashchange', parseHashRoute);
+
+    function renderAll() {
+      syncTableLabels();
+      syncSoundToggleUI();
+      renderQRStand();
+      renderCustomerMenu();
+      renderCartAndCheckout();
+      renderTokenTicket();
+      renderOwnerDesk();
+      renderStockControl();
+      updateOwnerLockUI();
+      updateHealthBar();
+    }
+
+    /* =========================================================================
+       11. EXPOSE GLOBAL HANDLERS & BOOTSTRAP ON LOAD
+       ========================================================================= */
+    Object.assign(window, {
+      toggleMobileMenu,
+      closeMobileMenu,
+      handleNavOwnerBtn,
+      handleOwnerDeskLinkClick,
+      handleCustomBaseUrlChange,
+      selectTable,
+      changeCustomerTable,
+      toggleQRTiltPreview,
+      simulateQRScan,
+      copyTableLink,
+      setCustomerCategory,
+      updateCartQty,
+      clearCart,
+      selectPaymentMethod,
+      placeCustomerOrder,
+      selectDisplayedToken,
+      copyActiveTokenCode,
+      openOrderCelebration,
+      closeOrderCelebration,
+      viewLiveTrackerFromCelebration,
+      replayCelebrationEffects,
+      startNewOrderFromCelebration,
+      toggleOrderChime,
+      exportDailySalesCSV,
+      setOwnerStatusFilter,
+      renderOwnerOrders,
+      advanceOrderStatus,
+      toggleOrderPaymentStatus,
+      adjustItemStock,
+      toggleItemStock,
+      openAddItemModal,
+      openEditItemModal,
+      closeMenuItemModal,
+      handleSaveMenuItem,
+      openDeleteItemModal,
+      closeDeleteItemModal,
+      confirmDeleteMenuItem,
+      openOwnerAuthModal,
+      closeOwnerAuthModal,
+      setOwnerAuthMode,
+      handleOwnerEmailAuth,
+      handleDemoOwnerAccess,
+      handleOwnerSignOut
+    });
+
+    window.onload = function () {
+      initSmartUrlDetection();
+      parseHashRoute();
+      renderAll();
+      initCloudSync();
+    };
+  </script>
+</body>
+</html>

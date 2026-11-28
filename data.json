@@ -1,0 +1,226 @@
+{
+  "menu": [
+    {
+      "id": "ck-item-1",
+      "name": "Masala Chai",
+      "category": "Hot Drinks",
+      "price": 60,
+      "icon": "🍵",
+      "inStock": true,
+      "stockCount": 30,
+      "sortOrder": 0,
+      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=480&q=80",
+      "description": "Ginger, cardamom, slow-brewed with whole milk."
+    },
+    {
+      "id": "ck-item-2",
+      "name": "Cold Coffee",
+      "category": "Cold Drinks",
+      "price": 140,
+      "icon": "🧋",
+      "inStock": true,
+      "stockCount": 4,
+      "sortOrder": 1,
+      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=480&q=80",
+      "description": "Double shot, milk, ice, a swirl of whipped cream."
+    },
+    {
+      "id": "ck-item-3",
+      "name": "Paneer Grill Sandwich",
+      "category": "Sandwiches & Snacks",
+      "price": 180,
+      "icon": "🥪",
+      "inStock": true,
+      "stockCount": 18,
+      "sortOrder": 2,
+      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=480&q=80",
+      "description": "Tandoori paneer, mint chutney, melted cheese, grilled crisp."
+    },
+    {
+      "id": "ck-item-4",
+      "name": "Blueberry Cheesecake",
+      "category": "Bakery",
+      "price": 220,
+      "icon": "🍰",
+      "inStock": false,
+      "stockCount": 0,
+      "sortOrder": 3,
+      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=480&q=80",
+      "description": "Baked, set overnight, topped with wild blueberry compote."
+    },
+    {
+      "id": "ck-item-5",
+      "name": "Veg Puff",
+      "category": "Sandwiches & Snacks",
+      "price": 45,
+      "icon": "🥐",
+      "inStock": true,
+      "stockCount": 25,
+      "sortOrder": 4,
+      "image": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=480&q=80",
+      "description": "Flaky golden pastry filled with spiced potato and peas."
+    },
+    {
+      "id": "ck-item-6",
+      "name": "Cappuccino",
+      "category": "Hot Drinks",
+      "price": 130,
+      "icon": "☕",
+      "inStock": true,
+      "stockCount": 24,
+      "sortOrder": 5,
+      "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=480&q=80",
+      "description": "Rich espresso balanced with steamed milk and dense foam."
+    },
+    {
+      "id": "ck-item-7",
+      "name": "Iced Americano",
+      "category": "Cold Drinks",
+      "price": 120,
+      "icon": "🧊",
+      "inStock": true,
+      "stockCount": 16,
+      "sortOrder": 6,
+      "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=480&q=80",
+      "description": "Chilled double-shot house roast poured over crystal clear ice."
+    },
+    {
+      "id": "ck-item-8",
+      "name": "Butter Croissant",
+      "category": "Bakery",
+      "price": 110,
+      "icon": "🥐",
+      "inStock": true,
+      "stockCount": 5,
+      "sortOrder": 7,
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=480&q=80",
+      "description": "27-layer flaky French butter pastry baked fresh every morning."
+    }
+  ],
+  "orders": [
+    {
+      "id": "ck-ord-482",
+      "tokenCode": "CK-482",
+      "tableNumber": 7,
+      "items": [
+        {
+          "id": "ck-item-1",
+          "name": "Masala Chai",
+          "price": 60,
+          "qty": 2,
+          "icon": "🍵"
+        },
+        {
+          "id": "ck-item-2",
+          "name": "Cold Coffee",
+          "price": 140,
+          "qty": 1,
+          "icon": "🧋"
+        },
+        {
+          "id": "ck-item-3",
+          "name": "Paneer Grill Sandwich",
+          "price": 180,
+          "qty": 1,
+          "icon": "🥪"
+        }
+      ],
+      "subtotal": 440,
+      "gst": 22,
+      "total": 462,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Paid",
+      "customerNote": "Extra mint chutney with the sandwich.",
+      "status": "New",
+      "createdAt": "2026-11-27T16:41:03.507Z"
+    },
+    {
+      "id": "ck-ord-481",
+      "tokenCode": "CK-481",
+      "tableNumber": 3,
+      "items": [
+        {
+          "id": "ck-item-6",
+          "name": "Cappuccino",
+          "price": 130,
+          "qty": 1,
+          "icon": "☕"
+        },
+        {
+          "id": "ck-item-5",
+          "name": "Veg Puff",
+          "price": 45,
+          "qty": 2,
+          "icon": "🥐"
+        }
+      ],
+      "subtotal": 220,
+      "gst": 11,
+      "total": 231,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Pending",
+      "customerNote": "",
+      "status": "Preparing",
+      "createdAt": "2026-11-27T16:33:03.508Z"
+    },
+    {
+      "id": "ck-ord-480",
+      "tokenCode": "CK-480",
+      "tableNumber": 5,
+      "items": [
+        {
+          "id": "ck-item-1",
+          "name": "Masala Chai",
+          "price": 60,
+          "qty": 3,
+          "icon": "🍵"
+        }
+      ],
+      "subtotal": 180,
+      "gst": 9,
+      "total": 189,
+      "paymentMethod": "Card",
+      "paymentStatus": "Paid",
+      "customerNote": "Less sugar",
+      "status": "Ready",
+      "createdAt": "2026-11-27T16:24:03.508Z"
+    },
+    {
+      "id": "ck-ord-479",
+      "tokenCode": "CK-479",
+      "tableNumber": 2,
+      "items": [
+        {
+          "id": "ck-item-3",
+          "name": "Paneer Grill Sandwich",
+          "price": 180,
+          "qty": 1,
+          "icon": "🥪"
+        },
+        {
+          "id": "ck-item-2",
+          "name": "Cold Coffee",
+          "price": 140,
+          "qty": 1,
+          "icon": "🧋"
+        }
+      ],
+      "subtotal": 320,
+      "gst": 16,
+      "total": 336,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Paid",
+      "customerNote": "",
+      "status": "Served",
+      "createdAt": "2026-11-27T16:10:03.508Z"
+    }
+  ],
+  "counter": {
+    "dateKey": "2026-11-27",
+    "value": 483
+  },
+  "owner": {
+    "email": "owner@copperkettle.cafe",
+    "password": "Copper123!"
+  }
+}
